@@ -1,3 +1,24 @@
 Table of contents
 
 - [[CLI Solver App (watney-solve)]]
+  - Usage
+    - [[Nearby Solving]]
+    - [[Blind Solving]]
+  - [[Performance Metrics]]
+
+- Solver Library
+  - [[Structural Overview]]
+  - [[The Solving Process]]
+  - [[Star Detection]]
+  - [[Quad Database]]
+  - [[Search Strategies]]
+    - [[NearbySearchStrategy]]
+    - [[BlindSearchStrategy]]
+  - [[Default FITS Reader]]
+
+- Supportive Libraries
+  - [[Image Readers Library]]
+
+- Quad/Star Database Tools
+  - [[Gaia2 Star Extractor]]
+  - [[Gaia2 Quad Database Creator]]
