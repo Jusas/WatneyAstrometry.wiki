@@ -28,7 +28,7 @@ On the desktop PC, less than 100ms was actually used in the solving process, the
 
 Getting blind solving to be performant is a challenge. A lot of optimizations have already been made but there's no doubt room for further improvement. On a performant desktop, the performance is ok but when we head to SoC CPU territory like the Udoo x86 and RPi we can see a drastic difference. I prepared a set of 10 images (FITS, one JPG and one PNG) and ran the solver for each of them. The solver was run with these params:
 ```
-watney-solve -i <image> --min-radius 0.5 --max-radius 8 -x <0|1> -y <0|1> --extended --out-format json
+watney-solve -i <image> --min-radius 0.5 --max-radius 8 --north-first --east-first -x <0|1> -y <0|1> --extended --out-format json
 ``` 
 Values 0 and 1 was used for the `x` (`--lower-density-offset`) and `y` (`--higher-density-offset`), producing two sets of test runs, one with no additional passes (passes are sets of star quads in the database, density based) and one with three passes (-1, 0, +1 densities). So in the 3-pass solver runs there are roughly 3 times the amount of quads to calculate comparisons against, which makes it slower but also makes the likelihood of finding a match better.
 
