@@ -1,11 +1,11 @@
 # Solver performance
 
-The solver is mostly dependent on CPU. Memory consumption is somewhat low/decent, depending on the image size. Disk IO is also required, as the catalog star quad data is constantly read from the database files. As many kind of different devices are used in astrophotography your mileage may vary. Generally though, the beefier the CPU, the faster the solves will be.
+The solver is mostly dependent on CPU. Memory consumption is somewhat low/decent, depending on the image size. Disk IO is also required, as the catalog star quad data is constantly read from the database files. As many kind of different devices are used in astrophotography your mileage may vary. Generally though, the beefier the CPU, the faster the solves will be. It's tough to say whether or not the disk IO becomes a bottleneck with SD cards as I did not have the hardware to test that out properly.
 
-I made some simple testing to get some idea of the performance using three different devices I have:
-- Desktop PC: Ryzen 3800X @3.9 GHz 8-core CPU, 32Gb memory, Sata SSD
-- Udoo x86 PC: Intel Pentium N3710 @1.6 GHz CPU, 8Gb memory, eMMC storage
-- Raspberry Pi 4B: Broadcom BCM2711, Quad core Cortex-A72 (ARM v8) 64-bit SoC @ 1.5GHz, Kingston 256 Gt microSD card UHS-I (U3)
+I made some simple testing to get some idea of the performance using three different devices/setups I have:
+- Desktop PC: Ryzen 3800X @3.9 GHz 8-core CPU, 32Gb memory, Sata SSD, Windows 10
+- Udoo x86 PC: Intel Pentium N3710 @1.6 GHz Quad core CPU, 8Gb memory, eMMC storage, Ubuntu Linux
+- Raspberry Pi 4B: Broadcom BCM2711, Quad core Cortex-A72 (ARM v8) 64-bit SoC @ 1.5GHz, Kingston 256 Gt microSD card UHS-I (U3), Ubuntu Mate Linux
 
 # Nearby solve performance
 
@@ -25,3 +25,51 @@ The result was as follows:
 On the desktop PC, less than 100ms was actually used in the solving process, the majority of the time spent was in star detection and quad formation routines. All in all, the process is fast and usable on all of the test platforms.
 
 # Blind solve performance
+
+Getting blind solving to be performant is a challenge. A lot of optimizations have already been made but there's no doubt room for further improvement. On a performant desktop, the performance is ok but when we head to SoC CPU territory like the Udoo x86 and RPi we can see a drastic difference. I prepared a set of 10 images (FITS, one JPG and one PNG) and ran the solver for each of them. The solver was run with these params:
+```
+watney-solve -i <image> --min-radius 0.5 --max-radius 8 -x <0|1> -y <0|1> --extended --out-format json
+``` 
+Values 0 and 1 was used for the `x` (`--lower-density-offset`) and `y` (`--higher-density-offset`), producing two sets of test runs, one with no additional passes (passes are sets of star quads in the database, density based) and one with three passes (-1, 0, +1 densities). So in the 3-pass solver runs there are roughly 3 times the amount of quads to calculate comparisons against, which makes it slower but also makes the likelihood of finding a match better.
+
+The results were as follows:
+
+__Single pass blind solve__
+| Image | Field radius (deg) | Ryzen win-x64 | Udoo linux-x64 | Pi 4B linux-arm64 |
+|---|---|---|---|---|
+| heart-nebula.jpg | 0,40 | 00:00:13,48 | 00:06:58,47 | 00:15:23,77 |
+| ic1795.fits🔴 | 0,47 | 00:00:28,81 | 00:09:52,32 | 00:20:34,97 |
+| m31.fits | 1,94 | 00:00:00,69 | 00:00:05,00 | 00:00:07,33 | 
+| m33_green.fits | 1,94 | 00:00:00,45 | 00:00:03,43 | 00:00:07,20 | 
+| m81.png | 0,46 | 00:00:05,76 | 00:01:36,75 | 00:03:39,28 | 
+| ngc1491.fits | 0,47 | 00:00:12,87 | 00:05:26,22 | 00:12:41,26 | 
+| ngc383.fits🔴 | 0,47 | 00:00:04,48 | 00:01:08,72 | 00:01:54,20 | 
+| ngc7331.fits | 0,76 | 00:00:05,15 | 00:01:34,86 | 00:04:35,40 | 
+| ngc925.fits | 0,47 | 00:00:05,25 | 00:01:04,92 | 00:03:25,78 | 
+| veil1.fits | 1,94 | 00:00:00,77 | 00:00:05,65 | 00:00:11,11 | 
+
+🔴 _did not solve_
+
+
+__3-pass blind solve__
+| Image | Field radius (deg) | Ryzen win-x64 | Udoo linux-x64 | Pi 4B linux-arm64 |
+|---|---|---|---|---|
+| heart-nebula.jpg | 0,40 | 00:00:32,71 | 00:12:40,48 | 00:30:47,37 |
+| ic1795.fits | 0,47 | 00:00:31,52 | 00:08:52,47 | 00:17:21,36 |
+| m31.fits | 1,94 | 00:00:00,81 | 00:00:05,55 | 00:00:11,96 |
+| m33_green.fits | 1,94 | 00:00:00,57 | 00:00:04,92 | 00:00:09,82 |
+| m81.png | 0,46 |00:00:17,62 | 00:05:06,97 | 00:10:30,08 |
+| ngc1491.fits | 0,47 |00:00:33,77 | 00:13:29,79 | 00:24:04,91 |
+| ngc383.fits | 0,47 | 00:00:05,09 | 00:01:02,09 | 00:03:04,64 |
+| ngc7331.fits | 0,76 |00:00:14,57 | 00:07:28,15 | 00:12:40,98 |
+| ngc925.fits | 0,47 |00:00:15,18 | 00:05:36,63 | 00:12:02,15 |
+| veil1.fits | 1,94 |00:00:01,00 | 00:00:08,51 | 00:00:17,26 |
+
+And as graphs:
+
+[[images/blind-0.png]]
+[[images/blind-1.png]]
+
+The differences are quite significant. Whereas the `heart-nebula.jpg` was perhaps the slowest to solve, it's still not agonizing slow on a modern desktop PC, clocking in at ~32 seconds to solve. But when you try to crunch the numbers with a Raspberry Pi, it turns into over 30 minutes. That's pretty rough. Also notice how the times were significantly lower when no additional quad passes were used, but it also resulted in not being able to solve two of the images.
+
+So with less capable hardware the blind solving is not really usable. Nearby solve is however very usable.
