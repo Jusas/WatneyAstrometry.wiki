@@ -32,7 +32,7 @@ watney-solve -i <image> --min-radius 0.5 --max-radius 8 -x <0|1> -y <0|1> --exte
 ``` 
 Values 0 and 1 was used for the `x` (`--lower-density-offset`) and `y` (`--higher-density-offset`), producing two sets of test runs, one with no additional passes (passes are sets of star quads in the database, density based) and one with three passes (-1, 0, +1 densities). So in the 3-pass solver runs there are roughly 3 times the amount of quads to calculate comparisons against, which makes it slower but also makes the likelihood of finding a match better.
 
-The results were as follows:
+The results were as follows (times in HH:mm:ss,fff):
 
 __Single pass blind solve__
 | Image | Field radius (deg) | Ryzen win-x64 | Udoo linux-x64 | Pi 4B linux-arm64 |
