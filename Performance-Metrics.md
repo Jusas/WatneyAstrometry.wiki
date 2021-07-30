@@ -5,7 +5,7 @@ The solver is mostly dependent on CPU. Memory consumption is somewhat low/decent
 I made some simple testing to get some idea of the performance using three different devices/setups I have:
 - Desktop PC: Ryzen 3800X @3.9 GHz 8-core CPU, 32Gb memory, Sata SSD, Windows 10
 - Udoo x86 PC: Intel Pentium N3710 @1.6 GHz Quad core CPU, 8Gb memory, eMMC storage, Ubuntu Linux
-- Raspberry Pi 4B: Broadcom BCM2711, Quad core Cortex-A72 (ARM v8) 64-bit SoC @ 1.5GHz, Kingston 256 Gt microSD card UHS-I (U3), Ubuntu Mate Linux
+- Raspberry Pi 4B: Broadcom BCM2711, Quad core Cortex-A72 (ARM v8) 64-bit SoC @ 1.5GHz, 8Gb memory, Kingston 256 Gt microSD card UHS-I (U3), Ubuntu Mate Linux
 
 # Nearby solve performance
 
