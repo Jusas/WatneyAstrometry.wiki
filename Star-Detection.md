@@ -1,4 +1,4 @@
-Watney's star detection (the `DefaultStarDetector`) is a somewhat simple job and could no doubt be refined to be better. However for the solving purposes thus far it has been "good enough". It only works with monochrome pixel buffers (8, 16 and 32 bit). This is how it works:
+Watney's star detection (the `DefaultStarDetector`) is a somewhat simple job and could no doubt be refined to be better. However for the solving purposes thus far it has been "good enough". It only works with monochrome pixel buffers (8, 16 and 32 bit) - therefore it relies on the image readers to do conversions from whatever pixel format to monochrome. This is how it works:
 
 - To determine the background value (where signal starts), we calculate the histogram from the image
   - We find the mean pixel value
