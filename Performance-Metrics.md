@@ -17,5 +17,11 @@ Using a sample FITS image (m31.fits) I ran the same solve on the three devices:
 ```
 watney-solve -i ./m31.fits -s 10 --log-stdout --extended -d 36 -r 7 -m -f 2
 ```
-
+The search ran 9 iterations, until it found the right spot.
 The result was as follows:
+
+[[images/nearby.png]]
+
+On the desktop PC, less than 100ms was actually used in the solving process, the majority of the time spent was in star detection and quad formation routines. All in all, the process is fast and usable on all of the test platforms.
+
+# Blind solve performance
