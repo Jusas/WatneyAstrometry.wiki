@@ -29,3 +29,7 @@ Now, the solve of a specific field itself does this:
 - Return the improved solution.
 
 The method is very similar to the method ASTAP solver uses, [described here](http://www.hnsky.org/astap_astrometric_solving.htm) by Han Kleijn. Watney's method was based directly on that description.
+
+A visualization of detected stars and quad matches:
+
+[[images/matches-viz.png]]
