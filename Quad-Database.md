@@ -100,4 +100,4 @@ To unpack, do it in reverse:
 - Multiply by 2 => 78 224
 - Divide by 100 000 => 0.78224
 
-We do lose some accuracy, but not enough to be a meaningful loss. Basically the extra digits don't even matter, so we just leave them out to save space.
+We do lose some accuracy, but not enough to be a meaningful loss. Basically the extra digits don't even matter when we're trying to find matches with about 1% deviance, so we just leave them out to save space.
