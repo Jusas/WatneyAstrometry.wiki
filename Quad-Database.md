@@ -1,6 +1,6 @@
 # Overview
 
-To detect image star matches to catalog stars, we need a database of catalog stars to perform the comparison. More specifically, we're not interested in individual stars - instead we're interested in the geometric shapes the stars form. Four stars create quite ideal unique enough shape for our purposes.
+To detect image star matches to catalog stars, we need a database of catalog stars to perform the comparison. More specifically, we're not interested in individual stars - instead we're interested in the geometric shapes the stars form. Four stars create quite ideal unique enough shape for our purposes. The database is built using the [[Gaia2 Quad Database Creator]]
 
 The most obvious step in solving is to compare the quads made of the image's stars with quads made of catalog stars with known positions. In order to speed up the calculations, we precalculate the catalog star quads in advance and store them in a database. The pros of this approach are:
 
