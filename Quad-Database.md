@@ -4,7 +4,7 @@ To detect image star matches to catalog stars, we need a database of catalog sta
 
 The most obvious step in solving is to compare the quads made of the image's stars with quads made of catalog stars with known positions. In order to speed up the calculations, we precalculate the catalog star quads in advance and store them in a database. The pros of this approach are:
 
-- Less and simpler calculations required during the solving process
+- Fewer and simpler calculations required during the solving process
 - More compact size of the database
 
 The cons are:
