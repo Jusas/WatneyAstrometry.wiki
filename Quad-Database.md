@@ -38,6 +38,8 @@ The quad database format has lived a few iterations and optimizations to reach i
 
 [[images/quaddb-format.png]]
 
+The header first contains the per-file information, then a set of per-pass information inside which there is per-sub cell information. Then the data follows again per-pass, per-sub cell.
+
 ## FileID
 
 All the database files must start with `WATNEYQDB`. If that is not present, the file is considered invalid.
@@ -62,4 +64,36 @@ The index of the band of this cell. Bands are the roughly 10 degrees tall latitu
 
 The index of the cell inside the band. Kind of the X-coordinate in the 2D grid.
 
-## Passes
+## Pass count
+
+The number of quad passes this file contains
+
+## Density
+
+The quad density in the pass, quads per square degree.
+
+## Subdivs
+
+How many subdivisions the pass has (N x N, N == Subdivs)
+
+## Subcell count
+
+How many sub cells the pass has, total (N x N == Subcell count)
+
+## Subcell RA, Dec and data length
+
+The sub cell's center point RA, Dec coordinates and the data length of the quad data in bytes (number of quads * size of single quad as bytes)
+
+## Quad data bytes
+
+Each quad consists of the basic information of the five ratios, the longest distance and the RA, Dec coordinate of the calculated center of the quad.
+The ratios are stored as `ushort`. This saves space, as we can store the fractional numbers 0..1 into two bytes with enough accuracy. `ushort` can store numbers from 0 to 65535, which is actually good enough. For example, consider the number `0.78225627`:
+- Multiply by 100 000 => 78 225.627
+- Divide by 2 => 39 112.8135
+- Strip digits => 39 112 => we can now store it as unsigned short
+
+To unpack, do it in reverse:
+- Multiply by 2 => 78 224
+- Divide by 100 000 => 0.78224
+
+We do lose some accuracy, but not enough to be a meaningful loss. Basically the extra digits don't even matter, so we just leave them out to save space.
