@@ -36,6 +36,10 @@ As our FOV gets smaller and smaller, we need to get less and less catalog quads 
 
 The quad database format has lived a few iterations and optimizations to reach its current form. It's a binary format, with the data streamlined and packed tightly to save precious disk space as the database can get quite large the more high density passes and stars are included in it. The file starts with a header, and then all the data per each pass, per each sub cell is stored as a continuous blob of bytes.
 
+The files are usually named with the band and cell id in them (e.g. gaia2-__b01c02__-11-20.qdb) in addition to the source name (Gaia2) and the pass count and the lowest quad density it contains but the filename has no actual significance.
+
+The file contents look like:
+
 [[images/quaddb-format.png]]
 
 The header first contains the per-file information, then a set of per-pass information inside which there is per-sub cell information. Then the data follows again per-pass, per-sub cell.
