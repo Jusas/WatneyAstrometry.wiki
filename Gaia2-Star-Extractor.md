@@ -1,4 +1,4 @@
-The Gaia2 Star Extractor is a simple program that processes the Gaia2 dataset and extracts the bare minimum data out of it (RA, Dec coordinates + magnitude) for further processing into quads by the Gaia2 Quad Database Creator.
+The Gaia2 Star Extractor is a simple program that processes the Gaia2 dataset and extracts the bare minimum data out of it (RA, Dec coordinates + magnitude per star) for further processing into quads by the Gaia2 Quad Database Creator.
 
 The input dataset that the program uses is the [Gaia Data Release 2](https://www.cosmos.esa.int/web/gaia/data-release-2). The raw data files are available at http://cdn.gea.esac.esa.int/Gaia/gdr2/gaia_source/csv/
 This is a pretty huge dataset, 547 GB (587 761 693 368 bytes) so it takes some time, patience, disk space and effort to download the whole dataset. 
