@@ -37,6 +37,8 @@ Example:
 ```
 watney-solve nearby --image andromeda.fits --use-fits-headers --search-radius 10
 ```
+The FITS reader will try to read coordinates from RA, DEC, RA_OBJ, DEC_OBJ, OBJCTRA, OBJCTDEC, and also determine the field size from PIXSIZEn, XBINNING, YBINNING and FOCALLEN. If those records are found, the header information can be used.
+
 Note that you can still just as well use manual coordinates with FITS files.
 
 # The output
