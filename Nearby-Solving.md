@@ -29,6 +29,15 @@ For reference, the parameters available in manual solve are:
 | --log-stdout |                  (Default: false) Verbose logging. If true, will log a lot of additional lines to stdout.
 |  --log-file  |                   (Default: ) Verbose logging. Give a filename to print verbose log lines into a file.
 
+# Use FITS headers
+
+When solving FITS files, we may use the `--use-fits-headers` to provide us the field radius and the assumed center coordinate.
+Example:
+```
+watney-solve nearby --image andromeda.fits --use-fits-headers --search-radius 10
+```
+Note that you can still just as well use manual coordinates with FITS files.
+
 # The output
 
 The standard output (non-extended) as JSON looks like:
