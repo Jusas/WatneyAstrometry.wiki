@@ -13,6 +13,6 @@ WatneyAstrometry.GaiaStarExtractor.exe --max-magnitude 18.0 --out z:\gaia2stars 
 - --files: the directory where the dataset *.csv.gz files are
 - --threads: how many concurrent threads to use
 
-The resulting output files will be much smaller, with max-magnitude at 18 the resulting data is just 6 Gb. The job will take a while, as the files are GZip compressed and need to be uncompressed on the fly - suffice to say good read speeds on your hard drive will speed up things. The last time I ran this prepwork, it took ~2.5 hours, extracting ~301 million stars.
+The resulting output files will be much smaller, with max-magnitude at 18 the resulting data is just 6 Gb. The job will take a while, as the files are GZip compressed and need to be uncompressed on the fly - there's a lot of IO involved, so suffice to say good read speeds on your hard drive will speed up things. Optimally speed wise it might have been better to extract all the files first and then read the raw CSVs, but the disk space it requires is so immense and the times needed to run this operation is so low that it really isn't worth it. As for the time involved in running the star extractor, the last time I ran it it took ~2.5 hours, extracting ~301 million stars.
 
 The extracted stars are organized into the 406 files (roughly equal area cells), ready for the quad formation which uses the same cell division. These files are the input that the Gaia2 Quad Database Creator will need to form the quad database.
