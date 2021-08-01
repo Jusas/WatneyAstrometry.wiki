@@ -1,6 +1,7 @@
 Table of contents
 
 - [[CLI Solver App (watney-solve)]]
+  - [[Quickstart Guide]]
   - Usage
     - [[Nearby Solving]]
     - [[Blind Solving]]
