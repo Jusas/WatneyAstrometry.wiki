@@ -6,7 +6,7 @@ Table of contents
     - [[Blind Solving]]
   - [[Performance Metrics]]
 
-- Solver Library
+- [[Solver Library]]
   - [[Structural Overview]]
   - [[The Solving Process]]
   - [[Star Detection]]
