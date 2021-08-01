@@ -28,6 +28,7 @@ For reference, the parameters available in manual solve are:
 |  --extended |                    (Default: false) Produce extended output. This will print out a lot of additional detail about the solve.
 | --log-stdout |                  (Default: false) Verbose logging. If true, will log a lot of additional lines to stdout.
 |  --log-file  |                   (Default: ) Verbose logging. Give a filename to print verbose log lines into a file.
+| --use-config | Path to configuration file. By default tries to  load watney-solve-config.yml in the same directory where the solver is.
 
 # Use FITS headers
 
