@@ -98,3 +98,9 @@ Running a quick benchmark on a desktop PC, here's how the solve times compare wi
 | ngc7331.fits | 0,76 | 00:00:14,57 | 00:00:17,04 | 00:00:09,32
 | ngc925.fits | 0,47 | 00:00:15,18 | 00:00:04,95 | 00:00:06,33
 | veil1.fits | 1,94 | 00:00:01,00 | 00:00:05,88 | 00:00:03,25
+
+And as a graph:
+
+[[images/sampling-perf.png]]
+
+As you can see, pros and cons here. The biggest problem of course still is that if we don't find a match with the sampled quad data, we're adding to our solve times. The smaller the sampling value is the less we're reducing calculations but the higher chance of getting a solve. The larger the value is the less quads we're using, making the sampled round faster but also reducing odds of getting a solve because of not having a large enough set of quads to compare to. I would say that at the moment, the sweet spot sits between values 4-8. Going below 4 can add substantial times to solves that do not succeed to get solved during the sampled round and going above 8 reduces the amount of quads for comparison so significantly that it's simply not working in the majority of cases anymore.
