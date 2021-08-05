@@ -15,3 +15,21 @@ Binaries will be provided for the most common platforms:
 For convenience reasons, the binaries are distributed as single-file self-contained executables and therefore do not require the dotnet runtime installed. The downloads can be found from the **[Releases page](https://github.com/Jusas/WatneyAstrometry/releases).**
 
 For any other OS/arch combination, if its supported by the .NET 5 platform it can be manually compiled.
+
+# Configuration
+
+There's very little to configure in this program, most of the stuff is simply in solve parameters.
+However there is a configuration file included, `watney-solve-config.yml` which contains at least the path to the quad database directory. It's YAML and looks something like this:
+```yml
+# This is the configuration file for watney-solve program.
+# The format of this file is YAML.
+
+# The path to the quad database. If using relative directory, start with './'
+# Examples: 
+#   quadDbPath: ./db
+#   quadDbPath: /opt/watney-astrometry/db
+#   quadDbPath: 'C:\Program Files\watney-astrometry\db'
+#
+quadDbPath: './db'
+```
+The executable seeks for the file from the same directory where it sits. You can also always override the configuration file location with the command line `--use-config` parameter.

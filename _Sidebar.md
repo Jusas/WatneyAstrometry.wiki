@@ -1,12 +1,13 @@
 Table of contents
 
 - [[CLI Solver App (watney-solve)]]
+  - [[Quickstart Guide]]
   - Usage
     - [[Nearby Solving]]
     - [[Blind Solving]]
   - [[Performance Metrics]]
 
-- Solver Library
+- [[Solver Library]]
   - [[Structural Overview]]
   - [[The Solving Process]]
   - [[Star Detection]]

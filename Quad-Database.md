@@ -101,3 +101,8 @@ To unpack, do it in reverse:
 - Divide by 100 000 => 0.78224
 
 We do lose some accuracy, but not enough to be a meaningful loss. Basically the extra digits don't even matter when we're trying to find matches with about 1% deviance, so we just leave them out to save space.
+
+# Usage in code
+
+The `CompactQuadDatabase` class is where the implementation code is at. It should be noted, that the class implements the `IDisposable` interface.
+Inside the class there are members that are disposable, and some resources are kept reserved until the instance is disposed - namely the open streams to quad database files. In order to reduce the IO overhead of opening and closing files, pools of `FileStreams` are kept open so that they can be reused rather than opening a new stream every time a cell file needs to be accessed. If there's no stream to reuse, a new stream is opened and added to the pool. When the CompactQuadDatabase is disposed, all the pooled FileStreams will be closed and disposed. If no cleanup is ever done, and new CompactQuadDatabase instances are being created, it will slowly eat up open file handles. So treating the CompactQuadDatabase as a singleton or scoped for the duration of the solve or solves is the right thing to do.

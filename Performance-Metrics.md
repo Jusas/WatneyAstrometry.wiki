@@ -73,3 +73,28 @@ And as graphs:
 The differences are quite significant. Whereas the `heart-nebula.jpg` was perhaps the slowest to solve, it's still not agonizing slow on a modern desktop PC, clocking in at ~32 seconds to solve. But when you try to crunch the numbers with a Raspberry Pi, it turns into over 30 minutes. That's pretty rough. Also notice how the times were significantly lower when no additional quad passes were used, but it also resulted in not being able to solve two of the images.
 
 So with less capable hardware the blind solving is not really usable. Nearby solve is however very usable.
+
+# Using Sampling
+
+Sampling is a method where instead of getting all the catalog star quads in range of our search area and comparing them to our image star quads, we only get a percentage of the quads in the database and perform the comparisons on them. So for example, if we set sampling to 4, we will only take the first 25% of the quads the database has in that area and perform our calculations on them. The idea behind this is very simple: the less calculations we need to make, the faster the process. Since in blind solves we have a heap of calculations, limiting the number of quads will significantly drop the number of calculations made. This obviously comes at a cost: we're dropping a good chunk of our reference material, and may not get a solution. So in order to not fail the solves, we do not give up if we can't find a solution and instead use this sampled round of solves as a "guideline":
+
+- First round: for each search area defined by the search strategy, take the sampled amount of quads from the database and run comparisons for the image quads. If a sufficient set of matches is found then good, perform preliminary solution calculations and if it's looking good, we perform the improved solution calculation with sampling turned off to have all database quads in play. A solution is either found or not found.
+- Second round: only if the solution was not found with sampled quads, we perform an additional round: we've gathered all the search areas that produced at least one quad match (our best candidates) and we'll run matching again for those areas, this time with sampling turned off. Since we already had some matches in these areas, chances are that one of these will produce us a solution. A solution is either found or not found.
+- Third round: only if the solution was still not found, we'll run matching again for the rest of the search areas, with sampling turned off. This is our last round, hoping to find a possibly missed solution without sampling.
+
+So in the end we're still running a full search and have just added an additional sampled round to our search, unless of course we find a solution or good candidates with the sampled round, in which case we've just saved calculations and time.
+
+Running a quick benchmark on a desktop PC, here's how the solve times compare with no sampling (100% of database quads) vs 4-sampling (25%) vs 8-sampling (12.5%):
+
+| Image | Field radius (deg) | No Sampling | Sampling (4) | Sampling (8) |
+|-------|--------------------|-------------|--------------|--------------|
+| heart-nebula.jpg | 0,40 | 00:00:32,71 | 00:00:09,25 | 00:00:05,43
+| ic1795.fits | 0,47 | 00:00:31,52 | 00:00:09,21 | 00:00:09,88
+| m31.fits | 1,94 | 00:00:00,81 | 00:00:02,08 | 00:00:01,38
+| m33_green.fits | 1,94 | 00:00:00,57 | 00:00:00,46 | 00:00:00,99
+| m81.png | 0,46 | 00:00:17,62 | 00:00:10,00 | 00:00:23,25
+| ngc1491.fits | 0,47 | 00:00:33,77 | 00:00:09,07 | 00:00:05,33
+| ngc383.fits | 0,47 | 00:00:05,09 | 00:00:04,22 | 00:00:03,22
+| ngc7331.fits | 0,76 | 00:00:14,57 | 00:00:17,04 | 00:00:09,32
+| ngc925.fits | 0,47 | 00:00:15,18 | 00:00:04,95 | 00:00:06,33
+| veil1.fits | 1,94 | 00:00:01,00 | 00:00:05,88 | 00:00:03,25

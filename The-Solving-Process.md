@@ -33,3 +33,7 @@ The method is very similar to the method ASTAP solver uses, [described here](htt
 A visualization of detected stars and quad matches:
 
 [[images/matches-viz.png]]
+
+## Using the Solution
+
+While the CLI solver can merely return text, the `Solution` class itself contains functionality to utilize the solve result. By calling `Solution.PixelToEquatorialCoords()` you can convert pixel coordinates to RA, Dec coordinates, and vice versa with `Solution.EquatorialCoordsToPixel()`. This can be used for example to annotate objects in the field. The solution also contains the FITS headers ([see description of the output](https://github.com/Jusas/WatneyAstrometry/wiki/Nearby-Solving#the-output)) that may be saved to the FITS file by a software that can handle writing FITS headers.
