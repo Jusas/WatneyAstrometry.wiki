@@ -237,7 +237,8 @@ The extended output (`--extended` flag) gives out some more information:
 - fits_crpix1..2: for FITS, pixel coordinates of the reference point to which the projection and the rotation refer
 - fits_crval1..2: for FITS, the center coordinate as right ascension and declination or longitude and latitude in decimal degrees
 
-The WCS
+Additionally, the WCS file (an empty FITS file) that contains the WCS headers can be saved using the `--wcs <filename>` parameter.
+
 
 # How it works
 
