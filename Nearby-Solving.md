@@ -17,10 +17,10 @@ For reference, the parameters available in watney-solve at the time of writing a
 <table>
   <tr>
     <th align="left">
-        Parameter<img width="600" height="1">
+        Parameter<img width="800" height="1">
     </th>
     <th align="left">
-        Description<img width="600" height="1">
+        Description<img width="800" height="1">
     </th>
   </tr>
   <tr>
