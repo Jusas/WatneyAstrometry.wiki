@@ -163,6 +163,18 @@ The FITS reader will try to read coordinates from RA, DEC, RA_OBJ, DEC_OBJ, OBJC
 
 Note that you can still just as well use manual coordinates with FITS files.
 
+# Examples
+
+Solve a field with known field radius and assumed known center point, searching with a radius of 20 degrees:
+```
+watney-solve nearby --image andromeda.fits --field-radius 2 --ra 10.72 --dec 41.25 --search-radius 20
+```
+
+Solve a field with uncertain field radius (trying 4 .. 1 degrees) and assumed known center point, using sampling, searching with a radius of 20 degrees:
+```
+watney-solve nearby --image andromeda.fits --field-radius-range 4-1 --sampling 8 --ra 10.72 --dec 41.25 --search-radius 20
+```
+
 # The output
 
 The standard output (non-extended) as JSON looks like:
