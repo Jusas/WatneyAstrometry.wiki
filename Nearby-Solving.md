@@ -154,7 +154,7 @@ For reference, the parameters available in watney-solve at the time of writing a
 
 # Use FITS headers
 
-When solving FITS files, we may use the `--use-fits-headers` to provide us the field radius and the assumed center coordinate.
+When solving FITS files, we may use the `--use-fits-headers` to provide us the field radius and the assumed center coordinate. The program will read the headers and you will not need to supply `--ra`, `--dec` or `--field-radius` parameters.
 Example:
 ```
 watney-solve nearby --image andromeda.fits --use-fits-headers --search-radius 10
