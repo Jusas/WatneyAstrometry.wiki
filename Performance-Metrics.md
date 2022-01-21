@@ -17,7 +17,7 @@ This said, nearby solve performance isn't much of an issue. Generally either the
 
 Using a sample FITS image (m31.fits) I ran the same solve on the three devices:
 ```
-watney-solve -i ./m31.fits -s 10 --log-stdout --extended -d 36 -r 7 -m -f 2
+watney-solve nearby -i ./m31.fits -s 10 --log-stdout --extended -d 36 -r 7 -m -f 2
 ```
 The search ran 9 iterations, until it found the right spot.
 The result was as follows:
