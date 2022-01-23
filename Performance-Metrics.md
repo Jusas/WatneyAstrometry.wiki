@@ -25,6 +25,8 @@ The test image package [can be downloaded here]().
 The material represents a wide range of properties and we can make some interesting observations because of this.
 Testing was performed with both nearby and blind solve modes. Quad sampling was used in blind solves but was ignored for nearby solves as the performance differences are relatively insignificant when the number of search iterations is low.
 
+Other things to keep in mind is that there is a little overhead in running a .NET 6 self-contained program. Not much, but probably mostly noticeable in startup times and since the program is invoked to solve a single image the overhead is always present.
+
 # Nearby solve performance
 
 Nearby solve strategy is quite simple: with a given center coordinate, search area radius and assumed field radius (or an estimated range of low-high field radius), we try to solve first using the center point and if it fails, we create a search areas around the center point that covers the given search area radius and run the solve on each of these search areas. Usually if the coordinate is a good estimate and the image is good, not many search iterations are required.
@@ -33,24 +35,27 @@ As there are very few search iterations made with nearby solves, with slower CPU
 
 This said, nearby solve performance isn't much of an issue. Generally either the solution is found very quickly, or not at all.
 
-Using a sample FITS image (m31.fits) I ran the same solve on the three devices:
-```
-watney-solve nearby -i ./m31.fits -s 10 --log-stdout --extended -d 36 -r 7 -m -f 2
-```
-The search ran 9 iterations, until it found the right spot.
-The result was as follows:
+The first chart shows the nearby performance scale. The 6 images were all solved with a few degrees offset input coordinates, with the three devices and then per each device the results of the 6 images were averaged:
 
 [[images/nearby.png]]
 
-On the desktop PC, less than 100ms was actually used in the solving process, the majority of the time spent was in star detection and quad formation routines. All in all, the process is fast and usable on all of the test platforms.
+The breakdown of time spent on average was:
+
+[[images/nearby2.png]]
+
+On the desktop PC, ~500ms was actually used in the solving process, the majority of the time spent was image reading and star detection routines. Note that FITS is by far the fastest to read because the data is plain uncompressed bytes and that barely registered in time spent. Jpeg and PNG clearly take significantly more time to read and actually contribute 99% to the average here. All in all, the process is fast and usable on all of the test platforms.
 
 # Blind solve performance
 
-Getting blind solving to be performant is a challenge. A lot of optimizations have already been made but there's no doubt room for further improvement. On a performant desktop, the performance is ok but when we head to SoC CPU territory like the Udoo x86 and RPi we can see a drastic difference. I prepared a set of 10 images (FITS, one JPG and one PNG) and ran the solver for each of them. The solver was run with these params:
+Getting blind solving to be performant is a challenge. A lot of optimizations have already been made but there's no doubt room for further improvement. On a performant desktop, the performance is ok but when we head to SoC CPU territory like the Udoo x86 and RPi we can see a drastic difference. The solver was run with these params:
 ```
-watney-solve -i <image> --min-radius 0.5 --max-radius 8 --north-first --east-first -x <0|1> -y <0|1> --extended --out-format json
+watney-solve -i <image> --min-radius 0.5 --max-radius 8 --sampling <1, 2, 4, 8, 16>
 ``` 
-Values 0 and 1 was used for the `x` (`--lower-density-offset`) and `y` (`--higher-density-offset`), producing two sets of test runs, one with no additional passes (passes are sets of star quads in the database, density based) and one with three passes (-1, 0, +1 densities). So in the 3-pass solver runs there are roughly 3 times the amount of quads to calculate comparisons against, which makes it slower but also makes the likelihood of finding a match better.
+The default value of 1 was used for the `x` (`--lower-density-offset`) and `y` (`--higher-density-offset`), meaning one additional higher quad density pass and one lower density pass (passes are sets of star quads in the database, density based). The default value of 1 has been selected as a compromise to ensure matches are found in earlier iterations, while running more quad comparisons also takes more time. In these 3-pass solver runs there are roughly 3 times the amount of quads to calculate comparisons against, which makes it slower but also makes the likelihood of finding a match better.
+
+Sampling was tested using values 1 (no sampling), 2, 4, 8 and 16. Sampling is a process that selects only a fraction of the quads formed from detected stars and runs the comparison on them (e.g. with sampling 2 it forms 2 groups of quads, i.e. 1/2, 2/2 and then runs the comparison against catalog quads first with group 1, then with group 2. If a solution is found using group 1, we've just halved the number of needed comparisons, saving significant computing time).
+
+[[images/blind-perf.png]]
 
 The results were as follows (times in HH:mm:ss,fff):
 
