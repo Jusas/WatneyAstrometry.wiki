@@ -17,10 +17,10 @@ For reference, the parameters available in watney-solve at the time of writing a
 <table>
   <tr>
     <th align="left">
-        Parameter<img width="600" height="1">
+        Parameter<img width="990" height="1">
     </th>
     <th align="left">
-        Description<img width="600" height="1">
+        Description<img width="800" height="1">
     </th>
   </tr>
   <tr>
@@ -154,7 +154,7 @@ For reference, the parameters available in watney-solve at the time of writing a
 
 # Use FITS headers
 
-When solving FITS files, we may use the `--use-fits-headers` to provide us the field radius and the assumed center coordinate.
+When solving FITS files, we may use the `--use-fits-headers` to provide us the field radius and the assumed center coordinate. The program will read the headers and you will not need to supply `--ra`, `--dec` or `--field-radius` parameters.
 Example:
 ```
 watney-solve nearby --image andromeda.fits --use-fits-headers --search-radius 10
@@ -163,17 +163,30 @@ The FITS reader will try to read coordinates from RA, DEC, RA_OBJ, DEC_OBJ, OBJC
 
 Note that you can still just as well use manual coordinates with FITS files.
 
+# Examples
+
+Solve a field with known field radius and assumed known center point, searching with a radius of 20 degrees:
+```
+watney-solve nearby --image andromeda.fits --field-radius 2 --ra 10.72 --dec 41.25 --search-radius 20
+```
+
+Solve a field with uncertain field radius (trying 4 .. 1 degrees) and assumed known center point, using sampling, searching with a radius of 20 degrees:
+```
+watney-solve nearby --image andromeda.fits --field-radius-range 4-1 --sampling 8 --ra 10.72 --dec 41.25 --search-radius 20
+```
+
 # The output
 
 The standard output (non-extended) as JSON looks like:
 ```JSON
 {
   "success": true,
-  "ra": 10.699383363408096,
-  "dec": 41.233739193910566,
-  "fieldRadius": 1.9419199703800536,
-  "orientation": 118.30302117174008,
-  "pixScale": 2.398400722425611
+  "ra": 10.723095695998863,
+  "dec": 41.25033946510212,
+  "fieldRadius": 1.8673415850842443,
+  "orientation": -61.81787691614857,
+  "pixScale": 2.397351285596479,
+  "parity": "flipped"
 }
 ```
 Where:
@@ -183,45 +196,48 @@ Where:
 - fieldRadius: the field radius in degrees (imagine a circle drawn around the image's widest corners)
 - orientation: the field orientation in degrees
 - pixScale: pixel scale, in arc seconds per pixel
+- parity: whether the image is flipped (mirrored, value "flipped") or not (value "normal")
 
 The TSV output is plain key-value strings, with key and value separated by a tab character ('\t'):
 ```
 success true
-ra      10.699383363408096
-dec     41.233739193910566
-fieldRadius     1.9419199703800536
-orientation     118.30302117174008
-pixScale        2.398400722425611
+ra      10.723095695998865
+dec     41.25033946510212
+fieldRadius     1.8673415850842499
+orientation     -61.81787691614857
+pixScale        2.397351285596486
+parity  flipped
 ```
 
 The extended output (`--extended` flag) gives out some more information:
 ```JSON
 {
   "success": true,
-  "ra": 10.699383363408094,
-  "dec": 41.233739193910566,
-  "fieldRadius": 1.9419199703800565,
-  "orientation": 118.30302117174008,
-  "pixScale": 2.3984007224256145,
-  "timeSpent": "00:00:00.5028904",
-  "searchIterations": 1,
-  "searchRunCenter": "[10.25, 41.128055555555555]",
-  "searchRunRadius": 2.0,
-  "quadMatches": 108,
-  "fieldWidth": 3.097934266466419,
-  "fieldHeight": 2.3424380389023503,
-  "fits_cd1_1": -0.0003157366622118217,
-  "fits_cd1_2": 0.0005867266726920985,
-  "fits_cd2_1": -0.0005864879715460347,
-  "fits_cd2_2": -0.00031595967211472953,
-  "fits_cdelt1": 0.0006660764075035569,
-  "fits_cdelt2": 0.0006663923040155763,
-  "fits_crota1": 118.30302117174008,
-  "fits_crota2": 118.29586663465102,
-  "fits_crpix1": 2325.0554679307497,
-  "fits_crpix2": 1758.1229364862065,
-  "fits_crval1": 10.699455989783395,
-  "fits_crval2": 41.23366782000766
+  "ra": 10.723095695998865,
+  "dec": 41.25033946510212,
+  "fieldRadius": 1.8673415850842419,
+  "orientation": -61.81787691614857,
+  "pixScale": 2.397351285596476,
+  "parity": "flipped",
+  "timeSpent": "00:00:00.4559659",
+  "searchIterations": 2,
+  "searchRunCenter": "[10.7, 41]",
+  "searchRunRadius": 3.0,
+  "quadMatches": 168,
+  "fieldWidth": 2.9827045578296154,
+  "fieldHeight": 2.247516830246696,
+  "fits_cd1_1": 0.0003144047999479153,
+  "fits_cd1_2": -0.0005871847097447616,
+  "fits_cd2_1": 0.0005869984562423269,
+  "fits_cd2_2": 0.0003146098369413153,
+  "fits_cdelt1": 0.0006658960623559533,
+  "fits_cdelt2": 0.0006661570632052782,
+  "fits_crota1": -61.81787691614857,
+  "fits_crota2": -61.825858880383215,
+  "fits_crpix1": 2238.9011931383843,
+  "fits_crpix2": 1686.9827798740419,
+  "fits_crval1": 10.723067825946227,
+  "fits_crval2": 41.25027604788231
 }
 ```
 - timeSpent: time spent on the solve
@@ -237,7 +253,7 @@ The extended output (`--extended` flag) gives out some more information:
 - fits_crpix1..2: for FITS, pixel coordinates of the reference point to which the projection and the rotation refer
 - fits_crval1..2: for FITS, the center coordinate as right ascension and declination or longitude and latitude in decimal degrees
 
-Additionally, the WCS file (an empty FITS file) that contains the WCS headers can be saved using the `--wcs <filename>` parameter.
+Additionally, the WCS file (a FITS file with headers only) that contains the WCS headers can be saved using the `--wcs <filename>` parameter.
 
 
 # How it works
