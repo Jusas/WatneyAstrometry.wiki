@@ -22,7 +22,7 @@ A source material of 6 images was prepared:
 
 The test image package [can be downloaded here]().
 
-The material represents a wide range of properties and we can make some interesting observations because of this.
+The material represents a wide range of properties and file formats and we can make some interesting observations because of this.
 Testing was performed with both nearby and blind solve modes. Quad sampling was used in blind solves but was ignored for nearby solves as the performance differences are relatively insignificant when the number of search iterations is low.
 
 Other things to keep in mind is that there is a little overhead in running a .NET 6 self-contained program. Not much, but probably mostly noticeable in startup times and since the program is invoked to solve a single image the overhead is always present.
