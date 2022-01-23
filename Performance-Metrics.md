@@ -80,7 +80,7 @@ Sampling is a method where instead of getting all the catalog star quads in rang
 
 The process in somewhat like this:
 
-- For each search area defined by the search strategy, take the sampled amount of quads from the database and run comparisons for the image quads. If enough quad matches can be found then good, perform preliminary solution calculations and if it's looking good, we perform the improved solution calculation with full database quad set and we have a solution. If on the other hand a partial hit was found (one or more quads match), this is a potential area where a solution could be found so we mark it as such of it and move on for now.
+- For each search area defined by the search strategy, take the sampled amount of quads from the database and run comparisons for the image quads. If enough quad matches can be found then good, perform preliminary solution calculations and if it's looking good, we perform the improved solution calculation with full database quad set and we have a solution. If on the other hand a partial hit was found (one or more quads match), this is a potential area where a solution could be found when using the full database quad set so we mark it as such of it and move on for now.
 - Periodically after handling a small batch of searches with the above logic, we inspect the partial hits by performing matching with the full set of database quads to see if any of our partial hits actually produce a solution. If a solution is found, great! If not, we mark these areas as fully checked and continue on.
 
 This logic goes on per each database quad subset (1/4, 2/4, 3/4, 4/4) until either a solution has been found or all subsets have been checked.
