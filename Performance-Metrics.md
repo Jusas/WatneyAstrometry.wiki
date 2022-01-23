@@ -38,10 +38,9 @@ This said, nearby solve performance isn't much of an issue. Generally either the
 The first chart shows the nearby performance scale. The 6 images were all solved with a few degrees offset input coordinates, with the three devices and then per each device the results of the 6 images were averaged:
 
 [[images/nearby.png]]
-
-The breakdown of time spent on average was:
-
 [[images/nearby2.png]]
+
+Note the breakdown of the time spent.
 
 On the desktop PC, ~500ms was actually used in the solving process, the majority of the time spent was image reading and star detection routines. Note that FITS is by far the fastest to read because the data is plain uncompressed bytes and that barely registered in time spent. Jpeg and PNG clearly take significantly more time to read and actually contribute 99% to the average here. All in all, the process is fast and usable on all of the test platforms.
 
@@ -77,16 +76,17 @@ The default "auto" sampling value is actually set to 4 because of these reasons.
 
 # Sampling explained
 
-Sampling is a method where instead of getting all the catalog star quads in range of our search area and comparing them to our image star quads, we only get a subset of the quads in the database and perform the comparisons on them. So for example, if we set sampling to 4, we will only take the first 25% of the quads the database has in that area and perform our calculations on them. The idea behind this is very simple: the less calculations we need to make, the faster the process. Since in blind solves we have a heap of calculations, limiting the number of quads will significantly drop the number of calculations made. This obviously comes at a cost: we're dropping a good chunk of our reference material, and may not get a solution. So in order to not fail the solves, we do not give up if we can't find a solution and instead use this sampled round of solves as a "guideline":
+Sampling is a method where instead of getting all the catalog star quads in range of our search area and comparing them to our image star quads, we only get a subset of the quads in the database and perform the comparisons on them. So for example, if we set sampling to 4, we will only take the first 25% of the quads the database has in that area and perform our calculations on them, then move on to the next 25% and so on. The idea behind this is very simple: the less calculations we need to make, the faster the process. Since in blind solves we have a heap of calculations, limiting the number of quads will significantly drop the number of calculations made. This obviously comes at a cost: we're dropping a good chunk of our reference material, and may not get a solution. Since we're exploring the full range of field radiuses, we may end up running calculations on small radiuses when our image's field radius is actually large if we don't happen to get any hits from the first 25% of the database quads (i.e. the first 25% is a full miss) - this may turn out to actually increase the solve time, and is the reason why a high sampling value is not automatically better. The more stars you have in your image, generally the more reliably higher sampling can decrease the solve times.
 
-- For each search area defined by the search strategy, take the sampled amount of quads from the database and run comparisons for the image quads. If enough quad matches can be found then good, perform preliminary solution calculations and if it's looking good, we perform the improved solution calculation with sampling turned off to have all database quads in play. If a partial hit is found (one or more quads match), this is a potential area where a solution could be found so we make a note of it and move on.
-- After handling a small batch of searches with the above logic, we inspect the partial hits by performing matching with the full set of database quads to see if our partial hits actually produce a solution. If a solution is found, great! If not, we mark these areas as fully checked and continue on.
+The process in somewhat like this:
+
+- For each search area defined by the search strategy, take the sampled amount of quads from the database and run comparisons for the image quads. If enough quad matches can be found then good, perform preliminary solution calculations and if it's looking good, we perform the improved solution calculation with full database quad set and we have a solution. If on the other hand a partial hit was found (one or more quads match), this is a potential area where a solution could be found so we mark it as such of it and move on for now.
+- Periodically after handling a small batch of searches with the above logic, we inspect the partial hits by performing matching with the full set of database quads to see if any of our partial hits actually produce a solution. If a solution is found, great! If not, we mark these areas as fully checked and continue on.
 
 This logic goes on per each database quad subset (1/4, 2/4, 3/4, 4/4) until either a solution has been found or all subsets have been checked.
 The sooner we find a partial hit that can be expanded to a full solve, the better.
 
+This diagram shows the high level logic:
 
+[[images/sampling-flow.png]]
 
-[[images/sampling-perf.png]]
-
-As you can see, pros and cons here. The biggest problem of course still is that if we don't find a match with the sampled quad data, we're adding to our solve times. The smaller the sampling value is the less we're reducing calculations but the higher chance of getting a solve. The larger the value is the less quads we're using, making the sampled round faster but also reducing odds of getting a solve because of not having a large enough set of quads to compare to. I would say that at the moment, the sweet spot sits between values 4-8. Going below 4 can add substantial times to solves that do not succeed to get solved during the sampled round and going above 8 reduces the amount of quads for comparison so significantly that it's simply not working in the majority of cases anymore.
