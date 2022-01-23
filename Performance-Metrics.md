@@ -42,7 +42,11 @@ The first chart shows the nearby performance scale. The 6 images were all solved
 
 Note the breakdown of the time spent.
 
-On the desktop PC, ~500ms was actually used in the solving process, the majority of the time spent was image reading and star detection routines. Note that FITS is by far the fastest to read because the data is plain uncompressed bytes and that barely registered in time spent. Jpeg and PNG clearly take significantly more time to read and actually contribute 99% to the average here. All in all, the process is fast and usable on all of the test platforms.
+On the desktop PC, ~500ms was actually used in the solving process, the majority of the time spent was image reading and star detection routines. Note that FITS is by far the fastest to read because the data is plain uncompressed bytes and that barely registered in time spent. Jpeg and PNG clearly take significantly more time to read and actually contribute 99% to the average here. 
+
+[[images/imageread-times.png]]
+
+All in all, the process is fast and usable on all of the test platforms.
 
 # Blind solve performance
 
