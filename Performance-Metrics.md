@@ -25,6 +25,8 @@ The test image package [can be downloaded here]().
 The material represents a wide range of properties and we can make some interesting observations because of this.
 Testing was performed with both nearby and blind solve modes. Quad sampling was used in blind solves but was ignored for nearby solves as the performance differences are relatively insignificant when the number of search iterations is low.
 
+Other things to keep in mind is that there is a little overhead in running a .NET 6 self-contained program. Not much, but probably mostly noticeable in startup times and since the program is invoked to solve a single image the overhead is always present.
+
 # Nearby solve performance
 
 Nearby solve strategy is quite simple: with a given center coordinate, search area radius and assumed field radius (or an estimated range of low-high field radius), we try to solve first using the center point and if it fails, we create a search areas around the center point that covers the given search area radius and run the solve on each of these search areas. Usually if the coordinate is a good estimate and the image is good, not many search iterations are required.
@@ -33,93 +35,57 @@ As there are very few search iterations made with nearby solves, with slower CPU
 
 This said, nearby solve performance isn't much of an issue. Generally either the solution is found very quickly, or not at all.
 
-Using a sample FITS image (m31.fits) I ran the same solve on the three devices:
-```
-watney-solve nearby -i ./m31.fits -s 10 --log-stdout --extended -d 36 -r 7 -m -f 2
-```
-The search ran 9 iterations, until it found the right spot.
-The result was as follows:
+The first chart shows the nearby performance scale. The 6 images were all solved with a few degrees offset input coordinates, with the three devices and then per each device the results of the 6 images were averaged:
 
 [[images/nearby.png]]
 
-On the desktop PC, less than 100ms was actually used in the solving process, the majority of the time spent was in star detection and quad formation routines. All in all, the process is fast and usable on all of the test platforms.
+The breakdown of time spent on average was:
+
+[[images/nearby2.png]]
+
+On the desktop PC, ~500ms was actually used in the solving process, the majority of the time spent was image reading and star detection routines. Note that FITS is by far the fastest to read because the data is plain uncompressed bytes and that barely registered in time spent. Jpeg and PNG clearly take significantly more time to read and actually contribute 99% to the average here. All in all, the process is fast and usable on all of the test platforms.
 
 # Blind solve performance
 
-Getting blind solving to be performant is a challenge. A lot of optimizations have already been made but there's no doubt room for further improvement. On a performant desktop, the performance is ok but when we head to SoC CPU territory like the Udoo x86 and RPi we can see a drastic difference. I prepared a set of 10 images (FITS, one JPG and one PNG) and ran the solver for each of them. The solver was run with these params:
+Getting blind solving to be performant is a challenge. A lot of optimizations have already been made but there's no doubt room for further improvement. On a performant desktop, the performance is ok but when we head to SoC CPU territory like the Udoo x86 and RPi we can see a drastic difference. The solver was run with these params:
 ```
-watney-solve -i <image> --min-radius 0.5 --max-radius 8 --north-first --east-first -x <0|1> -y <0|1> --extended --out-format json
+watney-solve -i <image> --min-radius 0.5 --max-radius 8 --sampling <1, 2, 4, 8, 16>
 ``` 
-Values 0 and 1 was used for the `x` (`--lower-density-offset`) and `y` (`--higher-density-offset`), producing two sets of test runs, one with no additional passes (passes are sets of star quads in the database, density based) and one with three passes (-1, 0, +1 densities). So in the 3-pass solver runs there are roughly 3 times the amount of quads to calculate comparisons against, which makes it slower but also makes the likelihood of finding a match better.
+The default value of 1 was used for the `x` (`--lower-density-offset`) and `y` (`--higher-density-offset`), meaning one additional higher quad density pass and one lower density pass (passes are sets of star quads in the database, density based). The default value of 1 has been selected as a compromise to ensure matches are found in earlier iterations, while running more quad comparisons also takes more time. In these 3-pass solver runs there are roughly 3 times the amount of quads to calculate comparisons against, which makes it slower but also makes the likelihood of finding a match better.
 
-The results were as follows (times in HH:mm:ss,fff):
+Sampling was tested using values 1 (no sampling), 2, 4, 8 and 16. Sampling is a process that selects only a fraction of the quads formed from catalog stars and runs the comparison on them (e.g. with sampling 2 it forms 2 groups of quads, i.e. 1/2, 2/2 and then runs the comparison against image star quads first with group 1, then with group 2. If a solution is found using group 1, we've just halved the number of needed comparisons, saving significant computing time).
 
-__Single pass blind solve__
-| Image | Field radius (deg) | Ryzen win-x64 | Udoo linux-x64 | Pi 4B linux-arm64 |
-|---|---|---|---|---|
-| heart-nebula.jpg | 0,40 | 00:00:13,48 | 00:06:58,47 | 00:15:23,77 |
-| ic1795.fits🔴 | 0,47 | 00:00:28,81 | 00:09:52,32 | 00:20:34,97 |
-| m31.fits | 1,94 | 00:00:00,69 | 00:00:05,00 | 00:00:07,33 | 
-| m33_green.fits | 1,94 | 00:00:00,45 | 00:00:03,43 | 00:00:07,20 | 
-| m81.png | 0,46 | 00:00:05,76 | 00:01:36,75 | 00:03:39,28 | 
-| ngc1491.fits | 0,47 | 00:00:12,87 | 00:05:26,22 | 00:12:41,26 | 
-| ngc383.fits🔴 | 0,47 | 00:00:04,48 | 00:01:08,72 | 00:01:54,20 | 
-| ngc7331.fits | 0,76 | 00:00:05,15 | 00:01:34,86 | 00:04:35,40 | 
-| ngc925.fits | 0,47 | 00:00:05,25 | 00:01:04,92 | 00:03:25,78 | 
-| veil1.fits | 1,94 | 00:00:00,77 | 00:00:05,65 | 00:00:11,11 | 
+[[images/blind-perf.png]]
 
-🔴 _did not solve_
+The general observation can be made that the Udoo x86 is about 10 times slower than the Ryzen Desktop PC, and the Pi4B is twice as slow or so compared to the Udoo x86. The blind solve times are long on these SoC computers but not entirely hopeless.
+
+The general rule is the higher the star density and the lower the field radius, the more time is spent in calculations.
+
+Sampling steps in and reduces the times significantly. However depending on the detected star count in the image and the field radius we can see that there's a point where sampling actually starts to hamper us and increases the solve times. If we compare `m31.jpg` and `m81.png`:
+
+[[images/sampling-m31.png]]
+[[images/sampling-m81.png]]
+
+With the `m31.jpg` image we have the situation where we have lots of stars in the image (detected 7482, used for quads 1000) and a large field radius. It's easy to see that with a lot of quads formed from the stars we get a lot of comparisons. Also with a large field radius we can expect to find the result quite early as blind search moves from testing high radius to small radius. The graph is quite linear and the more sampling we throw in the faster solve we get. Since we have a high density of stars, we have a lot of catalog quads to compare against. However if we choose to take only a fraction of those catalog quads (1/16) for comparison, we may find at least a partial hit with significantly less calculations and we can then perform a full matching operation with all the catalog quads to confirm if the partial hit was indeed a match. As we can see from here, the threshold of diminishing returns is not even reached at 16 sampling value, and we could go even higher. The more stars we have in our image, the better a high sampling value works.
+
+Then with the `m81.png` we have quite the opposite situation: few stars detected (189) and all of them are used for quad formation. Low field radius tells us we'll be plowing through higher field radiuses first, making a lot of calculations basically for nothing. At this point it becomes obvious that the more time we spend on the higher field radiuses, the worse the situation will come with compute time spent. At sampling value 16 
+and with very few quads to use for comparison, it may well be that we do not find a partial hit with our first groups so we're actually wasting time trying to find a partial hit, i.e. our chances are lower because we didn't have enough stars to form enough quads. So imagine plowing through 1/16, 2/16, 3/16 ... until maybe at group 8/16 we find a partial hit that we can check and just barely get a match with the full catalog quads.
+At the end we just waste time, and the overhead of that will actually be so bad that not using sampling at all would have produced results slightly faster.
+
+The default "auto" sampling value is actually set to 4 because of these reasons. It seems to be a somewhat reliable value, decreasing solve times significantly and should work well for the majority of cases.
 
 
-__3-pass blind solve__
-| Image | Field radius (deg) | Ryzen win-x64 | Udoo linux-x64 | Pi 4B linux-arm64 |
-|---|---|---|---|---|
-| heart-nebula.jpg | 0,40 | 00:00:32,71 | 00:12:40,48 | 00:30:47,37 |
-| ic1795.fits | 0,47 | 00:00:31,52 | 00:08:52,47 | 00:17:21,36 |
-| m31.fits | 1,94 | 00:00:00,81 | 00:00:05,55 | 00:00:11,96 |
-| m33_green.fits | 1,94 | 00:00:00,57 | 00:00:04,92 | 00:00:09,82 |
-| m81.png | 0,46 |00:00:17,62 | 00:05:06,97 | 00:10:30,08 |
-| ngc1491.fits | 0,47 |00:00:33,77 | 00:13:29,79 | 00:24:04,91 |
-| ngc383.fits | 0,47 | 00:00:05,09 | 00:01:02,09 | 00:03:04,64 |
-| ngc7331.fits | 0,76 |00:00:14,57 | 00:07:28,15 | 00:12:40,98 |
-| ngc925.fits | 0,47 |00:00:15,18 | 00:05:36,63 | 00:12:02,15 |
-| veil1.fits | 1,94 |00:00:01,00 | 00:00:08,51 | 00:00:17,26 |
+# Sampling explained
 
-And as graphs:
+Sampling is a method where instead of getting all the catalog star quads in range of our search area and comparing them to our image star quads, we only get a subset of the quads in the database and perform the comparisons on them. So for example, if we set sampling to 4, we will only take the first 25% of the quads the database has in that area and perform our calculations on them. The idea behind this is very simple: the less calculations we need to make, the faster the process. Since in blind solves we have a heap of calculations, limiting the number of quads will significantly drop the number of calculations made. This obviously comes at a cost: we're dropping a good chunk of our reference material, and may not get a solution. So in order to not fail the solves, we do not give up if we can't find a solution and instead use this sampled round of solves as a "guideline":
 
-[[images/blind-0.png]]
-[[images/blind-1.png]]
+- For each search area defined by the search strategy, take the sampled amount of quads from the database and run comparisons for the image quads. If enough quad matches can be found then good, perform preliminary solution calculations and if it's looking good, we perform the improved solution calculation with sampling turned off to have all database quads in play. If a partial hit is found (one or more quads match), this is a potential area where a solution could be found so we make a note of it and move on.
+- After handling a small batch of searches with the above logic, we inspect the partial hits by performing matching with the full set of database quads to see if our partial hits actually produce a solution. If a solution is found, great! If not, we mark these areas as fully checked and continue on.
 
-The differences are quite significant. Whereas the `heart-nebula.jpg` was perhaps the slowest to solve, it's still not agonizing slow on a modern desktop PC, clocking in at ~32 seconds to solve. But when you try to crunch the numbers with a Raspberry Pi, it turns into over 30 minutes. That's pretty rough. Also notice how the times were significantly lower when no additional quad passes were used, but it also resulted in not being able to solve two of the images.
+This logic goes on per each database quad subset (1/4, 2/4, 3/4, 4/4) until either a solution has been found or all subsets have been checked.
+The sooner we find a partial hit that can be expanded to a full solve, the better.
 
-So with less capable hardware the blind solving is not really usable. Nearby solve is however very usable.
 
-# Using Sampling
-
-Sampling is a method where instead of getting all the catalog star quads in range of our search area and comparing them to our image star quads, we only get a percentage of the quads in the database and perform the comparisons on them. So for example, if we set sampling to 4, we will only take the first 25% of the quads the database has in that area and perform our calculations on them. The idea behind this is very simple: the less calculations we need to make, the faster the process. Since in blind solves we have a heap of calculations, limiting the number of quads will significantly drop the number of calculations made. This obviously comes at a cost: we're dropping a good chunk of our reference material, and may not get a solution. So in order to not fail the solves, we do not give up if we can't find a solution and instead use this sampled round of solves as a "guideline":
-
-- First round: for each search area defined by the search strategy, take the sampled amount of quads from the database and run comparisons for the image quads. If a sufficient set of matches is found then good, perform preliminary solution calculations and if it's looking good, we perform the improved solution calculation with sampling turned off to have all database quads in play. A solution is either found or not found.
-- Second round: only if the solution was not found with sampled quads, we perform an additional round: we've gathered all the search areas that produced at least one quad match (our best candidates) and we'll run matching again for those areas, this time with sampling turned off. Since we already had some matches in these areas, chances are that one of these will produce us a solution. A solution is either found or not found.
-- Third round: only if the solution was still not found, we'll run matching again for the rest of the search areas, with sampling turned off. This is our last round, hoping to find a possibly missed solution without sampling.
-
-So in the end we're still running a full search and have just added an additional sampled round to our search, unless of course we find a solution or good candidates with the sampled round, in which case we've just saved calculations and time.
-
-Running a quick benchmark on a desktop PC, here's how the solve times compare with no sampling (100% of database quads) vs 4-sampling (25%) vs 8-sampling (12.5%):
-
-| Image | Field radius (deg) | No Sampling | Sampling (4) | Sampling (8) |
-|-------|--------------------|-------------|--------------|--------------|
-| heart-nebula.jpg | 0,40 | 00:00:32,71 | 00:00:09,25 | 00:00:05,43
-| ic1795.fits | 0,47 | 00:00:31,52 | 00:00:09,21 | 00:00:09,88
-| m31.fits | 1,94 | 00:00:00,81 | 00:00:02,08 | 00:00:01,38
-| m33_green.fits | 1,94 | 00:00:00,57 | 00:00:00,46 | 00:00:00,99
-| m81.png | 0,46 | 00:00:17,62 | 00:00:10,00 | 00:00:23,25
-| ngc1491.fits | 0,47 | 00:00:33,77 | 00:00:09,07 | 00:00:05,33
-| ngc383.fits | 0,47 | 00:00:05,09 | 00:00:04,22 | 00:00:03,22
-| ngc7331.fits | 0,76 | 00:00:14,57 | 00:00:17,04 | 00:00:09,32
-| ngc925.fits | 0,47 | 00:00:15,18 | 00:00:04,95 | 00:00:06,33
-| veil1.fits | 1,94 | 00:00:01,00 | 00:00:05,88 | 00:00:03,25
-
-And as a graph:
 
 [[images/sampling-perf.png]]
 
