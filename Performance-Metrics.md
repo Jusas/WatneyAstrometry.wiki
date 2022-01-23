@@ -57,43 +57,22 @@ Sampling was tested using values 1 (no sampling), 2, 4, 8 and 16. Sampling is a 
 
 [[images/blind-perf.png]]
 
-The results were as follows (times in HH:mm:ss,fff):
+The general observation can be made that the Udoo x86 is about 10 times slower than the Ryzen Desktop PC, and the Pi4B is twice as slow or so compared to the Udoo x86. The blind solve times are long on these SoC computers but not entirely hopeless.
 
-__Single pass blind solve__
-| Image | Field radius (deg) | Ryzen win-x64 | Udoo linux-x64 | Pi 4B linux-arm64 |
-|---|---|---|---|---|
-| heart-nebula.jpg | 0,40 | 00:00:13,48 | 00:06:58,47 | 00:15:23,77 |
-| ic1795.fits🔴 | 0,47 | 00:00:28,81 | 00:09:52,32 | 00:20:34,97 |
-| m31.fits | 1,94 | 00:00:00,69 | 00:00:05,00 | 00:00:07,33 | 
-| m33_green.fits | 1,94 | 00:00:00,45 | 00:00:03,43 | 00:00:07,20 | 
-| m81.png | 0,46 | 00:00:05,76 | 00:01:36,75 | 00:03:39,28 | 
-| ngc1491.fits | 0,47 | 00:00:12,87 | 00:05:26,22 | 00:12:41,26 | 
-| ngc383.fits🔴 | 0,47 | 00:00:04,48 | 00:01:08,72 | 00:01:54,20 | 
-| ngc7331.fits | 0,76 | 00:00:05,15 | 00:01:34,86 | 00:04:35,40 | 
-| ngc925.fits | 0,47 | 00:00:05,25 | 00:01:04,92 | 00:03:25,78 | 
-| veil1.fits | 1,94 | 00:00:00,77 | 00:00:05,65 | 00:00:11,11 | 
+The general rule is the higher the star density and the lower the field radius, the more time is spent in calculations.
 
-🔴 _did not solve_
+Sampling steps in and reduces the times significantly. However depending on the detected star count in the image and the field radius we can see that there's a point where sampling actually starts to hamper us and increases the solve times. If we compare `m31.jpg` and `m81.png`:
+
+[[images/sampling-m31.png]]
+[[images/sampling-m81.png]]
+
+With the `m31.jpg` image we have the situation where we have lots of stars in the image (detected 7482, used for quads 1000) and a large field radius. It's easy to see that with a lot of quads formed from the stars we get a lot of comparisons. Also with a large field radius we can expect to find the result quite early as blind search moves from testing high radius to small radius. The graph is quite linear and the more sampling we throw in the faster solve we get. The image has enough stars so that enough good quality quads can be formed and even when we take 1/16 of them we still have a good number of them and have a good chance of finding a partial hit with the early groups, leading us to investigate the partial hit with the full quad set and then finding a solution. As we can see from here, the threshold of diminishing returns is not even reached at 16 sampling value, we could go even higher.
+
+Then with the `m81.png` we have quite the opposite situation: few stars detected (189) and all of them are used for quad formation. Low field radius tells us we'll be plowing through higher field radiuses first, making a lot of calculations basically for nothing. At this point it becomes obvious that the more time we spend on the higher field radiuses, the worse the situation will come with compute time spent. At sampling value 16 splitting the ~200 quads formed from the 189 stars doesn't give us many quads to play with (200/16) and we'll be performing these searches for nothing until we get to the 0.5 - 1.0 field radius range. So at sampling 16 it's actually slightly worse than not using sampling at all because of the overhead of running some extra code. The sweet spot sits at sampling value 4, where we have enough quads per sampled search run to likely find a partial hit faster, hopefully with 1/4 or 2/4 groups already.
+
+The default "auto" sampling value is actually 4 because of these reasons. It seems to be a somewhat reliable value, decreasing solve times significantly and should work well for the majority of cases.
 
 
-__3-pass blind solve__
-| Image | Field radius (deg) | Ryzen win-x64 | Udoo linux-x64 | Pi 4B linux-arm64 |
-|---|---|---|---|---|
-| heart-nebula.jpg | 0,40 | 00:00:32,71 | 00:12:40,48 | 00:30:47,37 |
-| ic1795.fits | 0,47 | 00:00:31,52 | 00:08:52,47 | 00:17:21,36 |
-| m31.fits | 1,94 | 00:00:00,81 | 00:00:05,55 | 00:00:11,96 |
-| m33_green.fits | 1,94 | 00:00:00,57 | 00:00:04,92 | 00:00:09,82 |
-| m81.png | 0,46 |00:00:17,62 | 00:05:06,97 | 00:10:30,08 |
-| ngc1491.fits | 0,47 |00:00:33,77 | 00:13:29,79 | 00:24:04,91 |
-| ngc383.fits | 0,47 | 00:00:05,09 | 00:01:02,09 | 00:03:04,64 |
-| ngc7331.fits | 0,76 |00:00:14,57 | 00:07:28,15 | 00:12:40,98 |
-| ngc925.fits | 0,47 |00:00:15,18 | 00:05:36,63 | 00:12:02,15 |
-| veil1.fits | 1,94 |00:00:01,00 | 00:00:08,51 | 00:00:17,26 |
-
-And as graphs:
-
-[[images/blind-0.png]]
-[[images/blind-1.png]]
 
 The differences are quite significant. Whereas the `heart-nebula.jpg` was perhaps the slowest to solve, it's still not agonizing slow on a modern desktop PC, clocking in at ~32 seconds to solve. But when you try to crunch the numbers with a Raspberry Pi, it turns into over 30 minutes. That's pretty rough. Also notice how the times were significantly lower when no additional quad passes were used, but it also resulted in not being able to solve two of the images.
 
