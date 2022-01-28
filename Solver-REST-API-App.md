@@ -1,3 +1,17 @@
+# TOC 
+- [Overview](#overview)
+- [The Interfaces](#the-interfaces)
+- [Watney API interface (/api/watney)](#watney-api-interface---api-watney-)
+  * [Posting a new job](#posting-a-new-job)
+  * [Getting job status](#getting-job-status)
+  * [Getting job result and information](#getting-job-result-and-information)
+  * [Getting job result as WCS](#getting-job-result-as-wcs)
+  * [Canceling a job](#canceling-a-job)
+- [The Astrometry.net compatibility interface](#the-astrometrynet-compatibility-interface)
+  * [Compatibility implications](#compatibility-implications)
+- [Configuration](#configuration)
+  * [API startup arguments](#api-startup-arguments)
+
 # Overview
 
 In addition to the console Solver App, the REST API app is provided as an alternative means to provide the solver as a service. The API is a .NET 6 Web API project, published as a single self-contained executable. It's as easy to run as the console solver. Once you run it, it starts to serve the REST API, accepts requests and queues and executes solves.
