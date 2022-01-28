@@ -245,3 +245,34 @@ The response is a simple message, regardless of what was performed in the backgr
   "message": "Job abc123 was signaled cancellation if it was queued or running"
 }
 ```
+
+
+# The Astrometry.net compatibility interface
+
+This interface implementation follows the documentation laid out in [Astrometry.net API documentation](http://astrometry.net/doc/net/api.html).
+The main goal is to be compatible with the online nova.astrometry.net solver but currently all extra features outside the scope of simple solving are scoped out. This means that both file uploads and URL uploads are supported and all the standard API endpoints are covered. Only the endpoints [mentioned at the end of the documentation](http://astrometry.net/doc/net/api.html#getting-job-results-results-files) except for the WCS file endpoint are not implemented. The assumption is that for most solving tasks those endpoint are generally not required or used - if this assumption proves to be wrong, obviously these endpoints will be implemented one way or another.
+
+The full list of endpoints provided by the compatibility API:
+
+| Route | Method | Notes |
+|---|---|---|
+| /api/login | POST | Login using API key |
+| /api/upload | POST | Upload an image |
+| /api/url_upload | POST | Upload an image via URL |
+| /api/submissions/{id} | GET, POST | |
+| /api/jobs/{id} | GET, POST | |
+| /api/jobs/{id}/calibration | GET, POST | |
+| /api/jobs/{id}/info | GET, POST | |
+| /wcs_file/{id} | GET, POST | |
+| /api/jobs/{id}/objects_in_field | GET, POST | Always returns an empty array |
+| /api/jobs/{id}/annotations | GET, POST | Always returns an empty array |
+| /api/jobs/{id}/tags | GET, POST | Always returns an empty array |
+| /joblog/{id} | GET, POST | Always returns "no logs" |
+
+_Note: POST method is accepted for all of the endpoints because after testing it seems that Nova accepts it._
+
+For what these endpoint do, refer to the [Astrometry.net API documentation](http://astrometry.net/doc/net/api.html).
+
+## Compatibility implications
+
+Since the parameters for the Watney solver are not the same as for the astrometry.net solver, there are some parameters that cannot be conveyed to the solver. Fortunately, most of the basic parameters like initial coordinates, scope field radius, etc. match and for the rest if we just use defaults we should be ok. So in the end the compatibility API should work quite well. The compatibility API has been tested in live conditions using KStars/Ekos with happy results. The only real con is the speed, meaning that for example with KStars/Ekos the code which utilizes the online solver does not assume fast solves and does not poll the results so very often - so while the solver completes quickly, some seconds are wasted in the status polling process.
