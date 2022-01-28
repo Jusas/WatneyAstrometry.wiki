@@ -6,6 +6,7 @@ Table of contents
     - [[Nearby Solving]]
     - [[Blind Solving]]
   - [[Performance Metrics]]
+- [[Solver REST API App]]
 
 - [[Solver Library]]
   - [[Structural Overview]]
