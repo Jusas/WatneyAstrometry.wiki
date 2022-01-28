@@ -31,7 +31,7 @@ The Watney interface is a pretty minimal set of endpoints to serve the need of s
 
 ## Posting a new job
 
-`POST /api/watney/v1/jobs`
+**Endpoint:** `POST /api/watney/v1/jobs`
 
 This is a `multipart/form-data` type endpoint, i.e. it takes the image as one parameter, and the rest of the parameters by its side as form fields.
 
@@ -66,4 +66,43 @@ curl -X 'POST' \
   -F 'args.mode=blind' \
   -F 'args.sampling=6' \
   -F 'image=@m31.jpg;type=image/jpeg'
+```
+
+If the parameters are valid, the successful response will contain the accepted job information:
+
+```JSON
+{
+  "id": "tm5lx0174EuriHZUVMZC6A",
+  "parameters": {
+    "maxStars": 300,
+    "sampling": 6,
+    "lowerDensityOffset": 1,
+    "higherDensityOffset": 1,
+    "mode": "blind",
+    "nearbyParameters": {
+      "ra": null,
+      "dec": null,
+      "maxFieldRadius": null,
+      "minFieldRadius": null,
+      "intermediateFieldRadiusSteps": "0",
+      "useFitsHeaders": null,
+      "searchRadius": 20
+    },
+    "blindParameters": {
+      "minRadius": 0.5,
+      "maxRadius": 8,
+      "raSearchOrder": null,
+      "decSearchOrder": null
+    }
+  },
+  "status": "Solving",
+  "imageWidth": 4479,
+  "imageHeight": 3375,
+  "solution": null,
+  "updated": "2022-01-28T20:15:39.0574863+00:00",
+  "solveStarted": "2022-01-28T20:15:39.0572873+00:00",
+  "originalFilename": "m31.jpg",
+  "starsDetected": 7482,
+  "starsUsed": null
+}
 ```
