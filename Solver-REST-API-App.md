@@ -106,3 +106,142 @@ If the parameters are valid, the successful response will contain the accepted j
   "starsUsed": null
 }
 ```
+
+
+## Getting job status
+
+**Endpoint:** `GET /api/watney/v1/jobs/{id}/status`
+
+This is a simple GET, with the job ID returned by the new job endpoint.
+
+CURL example:
+```
+curl -X 'GET' \
+  'https://localhost:5001/api/watney/v1/jobs/tm5lx0174EuriHZUVMZC6A/status' \
+  -H 'accept: application/json' \
+  -H 'apikey: demoapikey'
+```
+
+It returns the current status in the response (Queued, Solving, Success, Failure, Error, Timeout, Canceled):
+```JSON
+{
+  "status": "Success"
+}
+```
+
+
+## Getting job result and information
+
+**Endpoint:** `GET /api/watney/v1/jobs/{id}`
+
+This is a simple GET, with the job ID returned by the new job endpoint.
+
+CURL example:
+```
+curl -X 'GET' \
+  'https://localhost:5001/api/watney/v1/jobs/tm5lx0174EuriHZUVMZC6A' \
+  -H 'accept: application/json' \
+  -H 'apikey: demoapikey'
+```
+
+It returns the full information of the job, including the input parameters and the solve result if it's available.
+
+```JSON
+{
+  "id": "tm5lx0174EuriHZUVMZC6A",
+  "parameters": {
+    "maxStars": 300,
+    "sampling": 6,
+    "lowerDensityOffset": 1,
+    "higherDensityOffset": 1,
+    "mode": "blind",
+    "nearbyParameters": {
+      "ra": null,
+      "dec": null,
+      "maxFieldRadius": null,
+      "minFieldRadius": null,
+      "intermediateFieldRadiusSteps": "0",
+      "useFitsHeaders": null,
+      "searchRadius": 20
+    },
+    "blindParameters": {
+      "minRadius": 0.5,
+      "maxRadius": 8,
+      "raSearchOrder": null,
+      "decSearchOrder": null
+    }
+  },
+  "status": "Success",
+  "imageWidth": 4479,
+  "imageHeight": 3375,
+  "solution": {
+    "ra": 10.723063958252373,
+    "dec": 41.25031509932796,
+    "fieldRadius": 1.8667623443425037,
+    "orientation": -61.80872186430443,
+    "pixScale": 2.3966076382916826,
+    "parity": "flipped",
+    "timeSpent": 0.5666624,
+    "searchIterations": 1024,
+    "quadMatches": 38,
+    "fitsWcs": {
+      "cd1_1": 0.00031430850287252554,
+      "cd1_2": -0.0005869870395382856,
+      "cd2_1": 0.0005869455550211455,
+      "cd2_2": 0.0003146246544076803,
+      "cdelt1": 0.0006658039647952308,
+      "cdelt2": 0.0006659898330658458,
+      "crota1": -61.80872186430443,
+      "crota2": -61.83101443764876,
+      "crpix1": 2239.394729904014,
+      "crpix2": 1687.1009478319327,
+      "crval1": 10.723150162308315,
+      "crval2": 41.25057854549978
+    }
+  },
+  "updated": "2022-01-28T19:16:24.8004444+00:00",
+  "solveStarted": "2022-01-28T19:16:24.1107664+00:00",
+  "originalFilename": "m31.jpg",
+  "starsDetected": 7482,
+  "starsUsed": 300
+}
+```
+
+## Getting job result as WCS
+
+**Endpoint:** `GET /api/watney/v1/jobs/{id}/wcs`
+
+This is a simple GET, with the job ID returned by the new job endpoint.
+This endpoint provides the solution as a WCS FITS file, i.e. the coordinates, CRPIX & CRVAL and the CD matrix are written to FITS headers of an otherwise empty FITS file.
+
+It returns a file (`content-disposition: attachment; filename=wcs.fits; filename*=UTF-8''wcs.fits `)
+
+CURL example:
+```
+curl -X 'GET' \
+  'https://localhost:5001/api/watney/v1/jobs/tm5lx0174EuriHZUVMZC6A/wcs' \
+  -H 'accept: text/plain' \
+  -H 'apikey: demoapikey'
+```
+
+
+## Canceling a job
+
+**Endpoint:** `DELETE /api/watney/v1/jobs/{id}`
+
+This method/endpoint provides a way to cancel a queued or in-progress job. If the job is queued, it will be removed from the queue. If the job is already solving, the solver will be signaled to stop it.
+
+CURL example:
+```
+curl -X 'DELETE' \
+  'https://localhost:5001/api/watney/v1/jobs/abc123' \
+  -H 'accept: application/json' \
+  -H 'apikey: demoapikey'
+```
+
+The response is a simple message, regardless of what was performed in the background:
+```JSON
+{
+  "message": "Job abc123 was signaled cancellation if it was queued or running"
+}
+```
