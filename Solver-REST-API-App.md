@@ -31,4 +31,39 @@ The Watney interface is a pretty minimal set of endpoints to serve the need of s
 
 ## Posting a new job
 
+`POST /api/watney/v1/jobs`
 
+This is a `multipart/form-data` type endpoint, i.e. it takes the image as one parameter, and the rest of the parameters by its side as form fields.
+
+The image is simply an file (jpg, png, fits) that is provided as the `image` parameter.
+
+Then in addition to the image, we have a set of general parameters that are there regardless of whether we're performing a blind or a nearby solve. These are the `args.*` fields. 
+
+The rest of the parameters depend on whether you want to perform a 'blind' or a 'nearby' solve.
+For 'blind' solve, the fields `args.blind.*` are to be filled in. For a 'nearby' solve the fields `args.nearby.*` are to be filled in.
+
+Example of blind solve parameters: 
+
+```
+image = m31.jpg
+args.maxStars = 300
+args.mode = blind
+args.sampling = 6
+args.blind.minRadius = 0.5
+args.blind.maxRadius = 8
+```
+
+And as a CURL command:
+```
+curl -X 'POST' \
+  'https://localhost:5001/api/watney/v1/jobs' \
+  -H 'accept: application/json' \
+  -H 'apikey: demoapikey' \
+  -H 'Content-Type: multipart/form-data' \
+  -F 'args.blind.minRadius=0.5' \
+  -F 'args.blind.maxRadius=8' \
+  -F 'args.maxStars=300' \
+  -F 'args.mode=blind' \
+  -F 'args.sampling=6' \
+  -F 'image=@m31.jpg;type=image/jpeg'
+```
