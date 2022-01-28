@@ -276,3 +276,30 @@ For what these endpoint do, refer to the [Astrometry.net API documentation](http
 ## Compatibility implications
 
 Since the parameters for the Watney solver are not the same as for the astrometry.net solver, there are some parameters that cannot be conveyed to the solver. Fortunately, most of the basic parameters like initial coordinates, scope field radius, etc. match and for the rest if we just use defaults we should be ok. So in the end the compatibility API should work quite well. The compatibility API has been tested in live conditions using KStars/Ekos with happy results. The only real con is the speed, meaning that for example with KStars/Ekos the code which utilizes the online solver does not assume fast solves and does not poll the results so very often - so while the solver completes quickly, some seconds are wasted in the status polling process.
+
+
+# Configuration
+
+The API can be configured with a simple configuration file, `config.yml`. It contains all configurable values in regards to the solver.
+
+The solver can run in two "persistency modes": either keeping the data fully in-memory (queues, results and so on) or persisting them on disk. In both modes, images are never persisted - the first step is to extract stars and dimensions from them, and after that the files are discarded. Only the relevant information is kept in memory or disk, so using the in-memory mode should not be too memory intensive. In addition, cleanup is performed periodically to remove old jobs from memory/disk in order to not waste memory or space.
+
+The configuration file itself has the configurable options documented quite well.
+
+## API startup arguments
+
+In addition to the configuration file, the ASP.NET API which runs on Kestrel allows a few arguments to be given upon startup. Notably the `--urls`:
+```
+./watney-api --urls "http://localhost:6000;https://localhost:6001"
+```
+
+Or alternatively you could use the `ASPNETCORE_URLS` environment variable: 
+
+```
+ASPNETCORE_URLS="http://localhost:6000;https://localhost:6001" ./watney-api
+```
+
+This allows you to change the port where the API runs. By default without arguments it runs on ports `5000` (http) and `5001` (https).
+
+
+
