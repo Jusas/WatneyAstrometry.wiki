@@ -296,6 +296,8 @@ Since the parameters for the Watney solver are not the same as for the astrometr
 
 The API can be configured with a simple configuration file, `config.yml`. It contains all configurable values in regards to the solver.
 
+Authentication using API keys is supported, and a separate file `apikeys.yml` exists where you may define one or more API keys. It's also possible to run the API without authentication.
+
 The solver can run in two "persistency modes": either keeping the data fully in-memory (queues, results and so on) or persisting them on disk. In both modes, images are never persisted - the first step is to extract stars and dimensions from them, and after that the files are discarded. Only the relevant information is kept in memory or disk, so using the in-memory mode should not be too memory intensive. In addition, cleanup is performed periodically to remove old jobs from memory/disk in order to not waste memory or space.
 
 The configuration file itself has the configurable options documented quite well.
