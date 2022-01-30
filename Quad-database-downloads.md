@@ -5,11 +5,11 @@ The sets available are:
 
 | Name | Recommended field radius | Size | Description |
 |---|---|---|---|
-| watneyqdb-00-07-20.zip | >= 0.8 deg  | 450 Mb | Passes 0-7 (built using 20, 28, 40, 57, 80, 113, 160, 226 stars per square degree) |
-| watneyqdb-08-09-20.zip | 0.7 .. 0.6 deg | 475 Mb | Passes 8-9 (built using 320, 453 stars per square degree) |
-| watneyqdb-10-11-20.zip | 0.5 .. 0.4 deg | 951 Mb | Passes 10-11 (built using 640, 905 stars per square degree) |
-| watneyqdb-12-13-20.zip | 0.3 deg | 1.9 Gb | Passes 12-13 (built using 1280, 1810 stars per square degree) |
-| watneyqdb-14-20.zip | 0.2 deg | 1.6 Gb | Pass 14 (built using 2560 stars per square degree) |
+| [watneyqdb-00-07-20.zip](https://github.com/Jusas/WatneyAstrometry/releases/download/1.0.0-qdb1/watneyqdb-00-07-20.zip) | >= 0.8 deg  | 440 MB | Passes 0-7 (built using 20, 28, 40, 57, 80, 113, 160, 226 stars per square degree) |
+| [watneyqdb-08-09-20.zip](https://github.com/Jusas/WatneyAstrometry/releases/download/1.0.0-qdb1/watneyqdb-08-09-20.zip) | 0.7 .. 0.6 deg | 464 MB | Passes 8-9 (built using 320, 453 stars per square degree) |
+| [watneyqdb-10-11-20.zip](https://github.com/Jusas/WatneyAstrometry/releases/download/1.0.0-qdb1/watneyqdb-10-11-20.zip) | 0.5 .. 0.4 deg | 930 MB | Passes 10-11 (built using 640, 905 stars per square degree) |
+| [watneyqdb-12-13-20.zip](https://github.com/Jusas/WatneyAstrometry/releases/download/1.0.0-qdb1/watneyqdb-12-13-20.zip) | 0.3 deg | 1.8 GB | Passes 12-13 (built using 1280, 1810 stars per square degree) |
+| [watneyqdb-14-20.zip](https://github.com/Jusas/WatneyAstrometry/releases/download/1.0.0-qdb1/watneyqdb-14-20.zip) | 0.2 deg | 1.5 GB | Pass 14 (built using 2560 stars per square degree) |
 
 _Note: these values were selected on the base assumption of using 300 stars to solve the image._
 
