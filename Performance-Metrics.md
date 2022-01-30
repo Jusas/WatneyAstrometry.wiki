@@ -20,7 +20,7 @@ A source material of 6 images was prepared:
 | ngc7331.fits | 1392x1040 | 0.76 | Medium |
 | veil1.fits | 4656x3520 | 1.94 | High |
 
-The test image package [can be downloaded here]().
+The test image package [can be downloaded here](https://github.com/Jusas/WatneyAstrometry/releases/download/v1.0.0-cli/watney-testassets-images.zip).
 
 The material represents a wide range of properties and file formats and we can make some interesting observations because of this.
 Testing was performed with both nearby and blind solve modes. Quad sampling was used in blind solves but was ignored for nearby solves as the performance differences are relatively insignificant when the number of search iterations is low.
