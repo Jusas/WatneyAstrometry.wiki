@@ -13,6 +13,10 @@ The sets available are:
 
 _Note: these values were selected on the base assumption of using 300 stars to solve the image._
 
+**What's field radius?**
+
+[[images/fieldrad.png]]
+
 Still confused?
 The [Astronomy tools calculator](https://astronomy.tools/calculators/field_of_view/) is useful for this if you don't know the field radius of your telescope and camera setup, but know your telescope dimensions and what camera you've got.
 
