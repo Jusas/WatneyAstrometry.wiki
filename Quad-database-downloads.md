@@ -3,7 +3,7 @@ can download what they need and there's not necessarily a need to download the f
 
 The sets available are:
 
-| Name <img width="150" /> | Recommended field radius | Size | Description |
+| Name <img width="220" /> | Recommended field radius | Size | Description |
 |---|---|---|---|
 | [watneyqdb-00-07-20.zip](https://github.com/Jusas/WatneyAstrometry/releases/download/1.0.0-qdb1/watneyqdb-00-07-20.zip) | >= 0.8 deg  | 440 MB | Passes 0-7 (built using 20, 28, 40, 57, 80, 113, 160, 226 stars per square degree) |
 | [watneyqdb-08-09-20.zip](https://github.com/Jusas/WatneyAstrometry/releases/download/1.0.0-qdb1/watneyqdb-08-09-20.zip) | 0.7 .. 0.6 deg | 464 MB | Passes 8-9 (built using 320, 453 stars per square degree) |
