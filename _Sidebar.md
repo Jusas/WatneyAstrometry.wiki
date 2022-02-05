@@ -7,6 +7,7 @@ Table of contents
     - [[Blind Solving]]
   - [[Performance Metrics]]
 - [[Solver REST API App]]
+  - [[API Quickstart Guide]]
 - [[Quad database downloads]]
 
 - [[Solver Library]]
