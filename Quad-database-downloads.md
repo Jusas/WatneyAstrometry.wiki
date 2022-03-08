@@ -1,6 +1,8 @@
 The pre-built quad database files have been split into multiple different sets, so that users
 can download what they need and there's not necessarily a need to download the full database.
 
+See: https://github.com/Jusas/WatneyAstrometry/releases/tag/watneyqdb3
+
 The sets available are (database version 3, Watney v1.1 and above):
 
 | Name <img width="220" /> | Recommended field radius | Size | Description |
