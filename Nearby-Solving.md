@@ -183,6 +183,8 @@ The standard output (non-extended) as JSON looks like:
   "success": true,
   "ra": 10.723095695998863,
   "dec": 41.25033946510212,
+  "ra_hms": "0 42 53.54",
+  "dec_dms": "41 15 1.32",
   "fieldRadius": 1.8673415850842443,
   "orientation": -61.81787691614857,
   "pixScale": 2.397351285596479,
