@@ -2,9 +2,9 @@
 
 First thing to do is to download the API app. 
 
-Current release: 1.0.0
+Current release: v1.1.1
 
-**[Download (Windows, Linux, OSX)](https://github.com/Jusas/WatneyAstrometry/releases/tag/v1.0.0-api)**
+**[Download (Windows, Linux, OSX)](https://github.com/Jusas/WatneyAstrometry/releases/tag/v1.1.1)**
 
 Choose the correct package for your OS and architecture.
 
@@ -12,7 +12,7 @@ Choose the correct package for your OS and architecture.
 
 Next you will need a catalog star quad database to go with the app.
 
-**[Download from releases](https://github.com/Jusas/WatneyAstrometry/releases/tag/1.0.0-qdb1)**
+**[Download from releases](https://github.com/Jusas/WatneyAstrometry/releases/tag/watneyqdb3)**
 
 The pre-built quad database has been split into multiple smaller downloads. Depending on your telescope setup you'll need to download one or more files. [The properties of each database file set are explained in the wiki](https://github.com/Jusas/WatneyAstrometry/wiki/Quad-database-downloads); in short, the files cover different field radius ranges.
 
