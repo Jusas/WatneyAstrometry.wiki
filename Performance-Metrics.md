@@ -9,6 +9,8 @@ I made some simple testing to get some idea of the performance using three diffe
 - Udoo x86 PC (x64): Intel Pentium N3710 @1.6 GHz Quad core CPU, 8Gb memory, eMMC storage, Ubuntu Linux
 - Raspberry Pi 4B (arm64): Broadcom BCM2711, Quad core Cortex-A72 (ARM v8) 64-bit SoC @ 1.5GHz, 8Gb memory, Kingston 256 Gt microSD card UHS-I (U3), Ubuntu Mate Linux
 
+The benchmarking was performed using the CLI solver app, with the `--benchmark` switch.
+
 A source material of 6 images was prepared:
 
 | Image | Size | Field radius | Star density |
@@ -37,20 +39,20 @@ This said, nearby solve performance isn't much of an issue. Generally either the
 
 The first chart shows the nearby performance scale. The 6 images were all solved with a few degrees offset input coordinates, with the three devices and then per each device the results of the 6 images were averaged:
 
-[[images/nearby.png]]
-[[images/nearby2.png]]
+[[images/nearby-new.png|width=800px]]
+[[images/nearby2-new.png|width=800px]]
 
 Note the breakdown of the time spent.
 
 On the desktop PC, ~500ms was actually used in the solving process, the majority of the time spent was image reading and star detection routines. Note that FITS is by far the fastest to read because the data is plain uncompressed bytes and that barely registered in time spent. Jpeg and PNG clearly take significantly more time to read and actually contribute 99% to the average here. 
 
-[[images/imageread-times.png]]
+[[images/imageread-times-new.png]]
 
 All in all, the process is fast and usable on all of the test platforms.
 
 # Blind solve performance
 
-Getting blind solving to be performant is a challenge. A lot of optimizations have already been made but there's no doubt room for further improvement. On a performant desktop, the performance is ok but when we head to SoC CPU territory like the Udoo x86 and RPi we can see a drastic difference. The solver was run with these params:
+Getting blind solving to be performant is a challenge. A lot of optimizations have already been made but there's no doubt room for even further improvement. On a performant desktop, the performance is ok but when we head to SoC CPU territory like the Udoo x86 and RPi we can see a drastic difference. The solver was run with these params:
 ```
 watney-solve -i <image> --min-radius 0.5 --max-radius 8 --sampling <1, 2, 4, 8, 16>
 ``` 
@@ -58,24 +60,21 @@ The default value of 1 was used for the `x` (`--lower-density-offset`) and `y` (
 
 Sampling was tested using values 1 (no sampling), 2, 4, 8 and 16. Sampling is a process that selects only a fraction of the quads formed from catalog stars and runs the comparison on them (e.g. with sampling 2 it forms 2 groups of quads, i.e. 1/2, 2/2 and then runs the comparison against image star quads first with group 1, then with group 2. If a solution is found using group 1, we've just halved the number of needed comparisons, saving significant computing time).
 
-[[images/blind-perf.png]]
+[[images/blind-perf-new.png]]
 
-The general observation can be made that the Udoo x86 is about 10 times slower than the Ryzen Desktop PC, and the Pi4B is twice as slow or so compared to the Udoo x86. The blind solve times are long on these SoC computers but not entirely hopeless.
+The general observation can be made that the Udoo x86 is about 10 times slower than the Ryzen Desktop PC, and the Pi4B is pretty close to the Udoo x86 in performance. Previously the difference between the two was more noticeable, as there were more disk reads. The blind solve times are long on these SoC computers but a very significant performance boost was gained in version 1.1, dropping many blind solve times to a fraction of what they used to be.
 
 The general rule is the higher the star density and the lower the field radius, the more time is spent in calculations.
 
-Sampling steps in and reduces the times significantly. However depending on the detected star count in the image and the field radius we can see that there's a point where sampling actually starts to hamper us and increases the solve times. If we compare `m31.jpg` and `m81.png`:
+Sampling steps in and reduces the times significantly. However depending on the detected star count in the image and the field radius we can see that there's a point where sampling actually starts to hamper us and increases the solve times. 
 
-[[images/sampling-m31.png]]
-[[images/sampling-m81.png]]
+[[images/sampling-m81-new.png|width=600px]]
 
-With the `m31.jpg` image we have the situation where we have lots of stars in the image (detected 7482, used for quads 1000) and a large field radius. It's easy to see that with a lot of quads formed from the stars we get a lot of comparisons. Also with a large field radius we can expect to find the result quite early as blind search moves from testing high radius to small radius. The graph is quite linear and the more sampling we throw in the faster solve we get. Since we have a high density of stars, we have a lot of catalog quads to compare against. However if we choose to take only a fraction of those catalog quads (1/16) for comparison, we may find at least a partial hit with significantly less calculations and we can then perform a full matching operation with all the catalog quads to confirm if the partial hit was indeed a match. As we can see from here, the threshold of diminishing returns is not even reached at 16 sampling value, and we could go even higher. The more stars we have in our image, the better a high sampling value works.
-
-Then with the `m81.png` we have quite the opposite situation: few stars detected (189) and all of them are used for quad formation. Low field radius tells us we'll be plowing through higher field radiuses first, making a lot of calculations basically for nothing. At this point it becomes obvious that the more time we spend on the higher field radiuses, the worse the situation will come with compute time spent. At sampling value 16 
+With the `m81.png` we have quite the situation of few stars detected (189) and all of them are used for quad formation. Low field radius tells us we'll be plowing through higher field radiuses first, making a lot of calculations basically for nothing. At this point it becomes obvious that the more time we spend on the higher field radiuses, the worse the situation will come with compute time spent. At sampling value 16 
 and with very few quads to use for comparison, it may well be that we do not find a partial hit with our first groups so we're actually wasting time trying to find a partial hit, i.e. our chances are lower because we didn't have enough stars to form enough quads. So imagine plowing through 1/16, 2/16, 3/16 ... until maybe at group 8/16 we find a partial hit that we can check and just barely get a match with the full catalog quads.
-At the end we just waste time, and the overhead of that will actually be so bad that not using sampling at all would have produced results slightly faster.
+At the end we just waste time, and the overhead of that will actually be so bad that not using sampling at all would have produced results slightly faster. At sampling value 4, we seemed to hit the sweet spot with this image.
 
-The default "auto" sampling value is actually set to 4 because of these reasons. It seems to be a somewhat reliable value, decreasing solve times significantly and should work well for the majority of cases.
+The default "auto" sampling value is actually set to 4 because of these reasons (however for the CLI solver this is overridden from the configuration file `watney-solve-config.yml`, with a default value of 16. Change it there if this value does not suit your needs). It seems to be a somewhat reliable value, decreasing solve times significantly and should work well for the majority of cases.
 
 
 # Sampling explained
