@@ -4,12 +4,12 @@ The creator outputs binary files in the format that is described in [[Quad Datab
 
 Parameters example:
 ```
---input z:\gaia2stars --stars 20 --passes 10 --passfactor 1.4142 threads 10 --out z:\quaddb
+--input z:\gaia2stars --stars 20 --start-pass 0 --end-pass 7 --threads 10 --out z:\quaddb
 ```
 
-So, the three main parameters to note are:
+The three main parameters to note are:
 - --stars: how many stars per square degree to use in the first pass quad formation
-- --passes: how many passes to generate
+- --start-pass and --end-pass: which passes to generate
 - --passfactor: the base factor to use when increasing number of stars per pass. This number gets raised to the power [pass], i.e. passfactor^passNumber. The default value for this is sqrt(2) ~= 1.4142, which seems to be a pretty nice value.
 
 So in the example case, we would get:
@@ -30,4 +30,4 @@ We then start to form the passes. Depending on the density, we'll choose how man
 
 The more star-dense passes you want to have, the more stars you will need. So you'll need to consider that when running the [[Gaia2 Star Extractor]], if you choose a low magnitude limit it'll limit the densities you're able to produce. You can add as many passes as you like but when you run out of stars you'll simply get multiple passes with the same density.
 
-This process is significantly faster than extracting the stars but still takes some time. An 11 pass job with up to 18 mag stars took ~40 minutes to complete on modern PC.
+This process is significantly faster than extracting the stars but still takes some time. Expect to spend hours to generate all the database files.
