@@ -195,6 +195,8 @@ Where:
 - success: true or false
 - ra: the RA coordinate as decimal degrees
 - dec: the Dec coordinate as decimal degrees
+- ra_hms: the RA coordinate as Hours Minutes Seconds
+- dec_dms: the Dec coordinate as Degrees Minutes Seconds
 - fieldRadius: the field radius in degrees (imagine a circle drawn around the image's widest corners)
 - orientation: the field orientation in degrees
 - pixScale: pixel scale, in arc seconds per pixel
