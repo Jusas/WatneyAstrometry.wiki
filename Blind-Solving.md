@@ -39,6 +39,8 @@ The standard output (non-extended) as JSON looks like:
   "success": true,
   "ra": 10.723095695998863,
   "dec": 41.25033946510212,
+  "ra_hms": "0 42 53.54",
+  "dec_dms": "41 15 1.32",
   "fieldRadius": 1.8673415850842443,
   "orientation": -61.81787691614857,
   "pixScale": 2.397351285596479,
@@ -49,6 +51,8 @@ Where:
 - success: true or false
 - ra: the RA coordinate as decimal degrees
 - dec: the Dec coordinate as decimal degrees
+- ra_hms: the RA coordinate as Hours Minutes Seconds
+- dec_dms: the Dec coordinate as Degrees Minutes Seconds
 - fieldRadius: the field radius in degrees (imagine a circle drawn around the image's widest corners)
 - orientation: the field orientation in degrees
 - pixScale: pixel scale, in arc seconds per pixel
@@ -59,6 +63,8 @@ The TSV output is plain key-value strings, with key and value separated by a tab
 success true
 ra      10.723095695998865
 dec     41.25033946510212
+ra_hms  0 42 53.54
+dec_dms 41 15 1.32
 fieldRadius     1.8673415850842499
 orientation     -61.81787691614857
 pixScale        2.397351285596486
@@ -71,6 +77,8 @@ The extended output (`--extended` flag) gives out some more information:
   "success": true,
   "ra": 10.723095695998865,
   "dec": 41.25033946510212,
+  "ra_hms": "0 42 53.54",
+  "dec_dms": "41 15 1.32",
   "fieldRadius": 1.8673415850842419,
   "orientation": -61.81787691614857,
   "pixScale": 2.397351285596476,
