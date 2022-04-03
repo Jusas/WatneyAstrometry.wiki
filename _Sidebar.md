@@ -2,6 +2,7 @@ Table of contents
 
 - [[CLI Solver App (watney-solve)]]
   - [[Quickstart Guide]]
+  - [[KStars / Ekos]]
   - Usage
     - [[Nearby Solving]]
     - [[Blind Solving]]
