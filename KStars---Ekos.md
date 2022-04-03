@@ -2,7 +2,7 @@
 
 Since version v3.5.8, KStars has supported Watney CLI as a solver for Ekos.
 
-The usage is quite simple; follow the [Quickstart Guide](Quickstart-Guide) to install Watney CLI and the quad database and then configure KStars on the Ekos Align tab (open the Options) and choose **Local Watney**:
+The usage is quite simple; follow the **[Quickstart Guide](Quickstart-Guide)** to install Watney CLI and the quad database and then configure KStars on the Ekos Align tab (open the Options) and choose **Local Watney**:
 
 ![image](https://user-images.githubusercontent.com/5293904/161446153-cedbca34-b3c0-4fef-bcfb-0810e5a9819a.png)
 
