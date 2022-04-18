@@ -4,7 +4,7 @@ First thing to do is to download the API app.
 
 Current release: v1.1.2
 
-**[Download (Windows, Linux, OSX)](https://github.com/Jusas/WatneyAstrometry/releases/tag/v1.1.1)**
+**[Download (Windows, Linux, OSX)](https://github.com/Jusas/WatneyAstrometry/releases/tag/v1.1.2)**
 
 Choose the correct package for your OS and architecture.
 
