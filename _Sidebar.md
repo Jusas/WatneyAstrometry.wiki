@@ -1,17 +1,18 @@
 Table of contents
 
 - [[CLI Solver App (watney-solve)]]
-  - [[Quickstart Guide]]
+  - **[[Quickstart Guide]]**
   - [[KStars / Ekos]]
   - Usage
     - [[Nearby Solving]]
     - [[Blind Solving]]
   - [[Performance Metrics]]
 - [[Solver REST API App]]
-  - [[API Quickstart Guide]]
+  - **[[API Quickstart Guide]]**
 - [[Quad database downloads]]
 
 - [[Solver Library]]
+  - **[[Developer's Guide]]**
   - [[Structural Overview]]
   - [[The Solving Process]]
   - [[Star Detection]]
