@@ -8,7 +8,7 @@ This guide will briefly show you how to adopt it and make it a part of any .NET 
 
 The heart of Watney is in the **WatneyAstrometry.Core** library, which is available as a Nuget package (https://www.nuget.org/packages/WatneyAstrometry.Core/) as well as here in Github as full source code. It contains the very core of the solver functionality, and is basically the absolute bare bones that you need to get things going. It currently has zero external dependencies, and is built with the .net standard 2.0 profile and is therefore fully portable and also usable by older .NET versions including .NET Framework.
 
-Beside it there's the **WatneyAstrometry.ImageReaders** library (also available as Nuget package) that leverages the `SixLabors.ImageSharp` library to provide support for the most commonly used image formats: PNG and JPG. It's a plugin by nature, providing a class that implements the `IImageReader` interface in the core library. In the same way you can easily add support for more image formats, just implement your own custom image reader and you're good to go.
+Beside it there's the optional **WatneyAstrometry.ImageReaders** library (also available as Nuget package) that leverages the `SixLabors.ImageSharp` library to provide support for the most commonly used image formats: PNG and JPG. It's a plugin by nature, providing a class that implements the `IImageReader` interface in the core library. In the same way you can easily add support for more image formats, just implement your own custom image reader and you're good to go.
 
 # The data
 
