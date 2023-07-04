@@ -213,6 +213,9 @@ var dsoPosition = solveResult.Solution.EquatorialCoordsToPixel(m31coords);
 
 At this point the solver's job is done. The rest is up to you - the solver itself does not write the results anywhere, and does not contain the functionality to manipulate FITS files. It's up to you what you do with the results.
 
+Another example of executing the Solver can be found here, this is what the Watney Desktop does when the Solve-button is clicked:
+https://github.com/search?q=repo%3AJusas/WatneyAstrometry%20StartSolve&type=code
+
 ### Cleaning up
 
 The `Solver` instance is re-usable, so that if you're planning to use the solver to solve multiple images, you can use the same instance.
