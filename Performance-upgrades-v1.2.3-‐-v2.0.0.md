@@ -74,6 +74,8 @@ The overall run time difference of the benchmarks between versions was:
 
 This is a pretty good indicator of the overall performance boost.
 
+### Brief image analysis
+
 **Images**
 
 - bm_1_heart-nebula.jpg
