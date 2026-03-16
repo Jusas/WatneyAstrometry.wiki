@@ -1,6 +1,6 @@
 # Solver performance (v2.0.0)
 
-Solver performance (particularly blind solves) has increased significantly in v2.0.0 compared to v1.2.3, which is why new benchmarks were run to visualize and analyze the differences.
+Solver performance (particularly blind solves) has increased significantly in v2.0.0 compared to v1.2.3 (see [Performance Metrics for v1.2.3](https://github.com/Jusas/WatneyAstrometry/wiki/Performance-Metrics-for-v1.2.3)), which is why new benchmarks were run to visualize and analyze the differences.
 A new benchmarking tool was also written for this and future benchmarking needs, making it much easier to run benchmarks as we publish new improved versions. This is the **ConsoleSolverBenchmarkTool** found [here](https://github.com/Jusas/WatneyAstrometry/tree/master/src/ConsoleSolverBenchmarkTool)
 
 The solver **CLI application** has been benchmarked to get an idea of what sort of solve times you may expect when using it with different hardware. The CLI application was chosen as the one to benchmark as it's likely used more than the Web API. 
