@@ -34,7 +34,7 @@ These benchmarks were performed on an older gaming laptop, with the specs:
 
 ## Images
 
-The benchmarking material was these 9 images (the dataset is [available here](https://github.com/Jusas/WatneyAstrometry/releases/tag/benchmark-images-1):
+The benchmarking material was these 9 images (the dataset is [available here](https://github.com/Jusas/WatneyAstrometry/releases/tag/benchmark-images-1)):
 
 | Image                    | Size        | Field radius (deg) | Notes |
 |--------------------------|-------------|--------------------|---------------|
