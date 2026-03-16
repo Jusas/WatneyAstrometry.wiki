@@ -106,17 +106,25 @@ This is a pretty good indicator of the overall performance boost.
 As we can see, the difference in numbers here is significant: Without sampling the solve time has come down from ~9s to ~2s.
 The trend also starts to form that limited sampling value like 4 is the sweet spot. Interestingly the solve speed for sampling value of 16 is significantly up compared to no sampling. This reflects the changes made in calculations: it's now cheaper to do certain operations, even when sampling is not used. Optimizations at work here.
 
+### bm_1_m81.png
+
 [[images/v2_perf_2.png]]
 
 This graph tells pretty much the same story. Performance gains differ from image to image depending on several factors, but the general trend is the same.
+
+### bm_1_m31.fits
 
 [[images/v2_perf_3.png]]
 
 For this image the solution was always found quickly with the selected default settings, requiring very few search cycles. Interestingly the operations are now optimized enough to produce no distinguishable difference between different sampling settings in such a quick solve.
 
+### bm_1_ngc1491.fits
+
 [[images/v2_perf_4.png]]
 
 Steady improvement.
+
+### bm_1_ic1795.fits
 
 [[images/v2_perf_5.png]]
 
