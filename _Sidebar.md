@@ -6,7 +6,7 @@ Table of contents
   - Usage
     - [[Nearby Solving]]
     - [[Blind Solving]]
-  - [[Performance Metrics]]
+  - [[Performance upgrades v1.2.3 ‐ v2.0.0]]
 - [[Solver REST API App]]
   - **[[API Quickstart Guide]]**
 - [[Quad database downloads]]
