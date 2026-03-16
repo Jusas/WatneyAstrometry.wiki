@@ -26,7 +26,7 @@ The numbers specifically show the amount of time used in solving. **This exclude
 ## Hardware
 These benchmarks were performed on an older gaming laptop, with the specs:
 
-**Acer Nitro 5**
+**Acer Nitro 5 (2017)**
 - CPU: 4x Intel Core i5-7300HQ @2.50GHz
 - Mem: 16 GiB
 - Disk: 500GB Western Digital WD Green SN3000 NVMe
