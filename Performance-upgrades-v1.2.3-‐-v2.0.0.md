@@ -79,6 +79,9 @@ For the sake of brevity, only a selection of 5 images with a selection of 3 samp
 **Higher density offset**
 - Always 1 (includes more database quads in calculations, hence being slower, but generally brings more matches)
 
+**Min/max radius**
+- Always 0.5 .. 16
+
 **Additional remarks**
 - Depending on the image size, the Watney's built-in star detection would add 0.05 .. 0.38 seconds on top of the solve time on this setup.
 
