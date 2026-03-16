@@ -1,6 +1,10 @@
-# Solver performance
+⚠️ _**Note, these metrics are valid for v1.2.3 and are outdated since the release of v2.0.0!**_
 
-_Note, outdated! See [[Performance upgrades v1.2.3 ‐ v2.0.0]]_
+See **[[Performance upgrades v1.2.3 ‐ v2.0.0]]**
+
+***
+
+# Solver performance
 
 The solver is mostly dependent on CPU. Memory consumption is somewhat low/decent, depending on the image size. Disk IO is also required, as the catalog star quad data is constantly read from the database files. As many kind of different devices are used in astrophotography your mileage may vary. Generally though, the beefier the CPU, the faster the solves will be. It's tough to say whether or not the disk IO becomes a bottleneck with SD cards as I did not have the hardware to test that out properly.
 
@@ -94,4 +98,3 @@ The sooner we find a partial hit that can be expanded to a full solve, the bette
 This diagram shows the high level logic:
 
 [[images/sampling-flow.png]]
-
