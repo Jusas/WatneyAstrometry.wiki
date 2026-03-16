@@ -61,7 +61,18 @@ The benchmarking parameters were as follows:
 
 ## Results
 
-For the sake of brevity, only a selection of 5 images with a selection of 3 sampling parameters are represented here in graphs. The rest of the images indicate the same performance metrics more or less.
+The full benchmark run included 9 images and multiple different combinations of parameters, but for the sake of brevity, only a selection of 5 images with a selection of 3 sampling parameters are represented here in graphs. The rest of the images indicate the same performance metrics more or less.
+
+**Overall results**
+
+The overall run time difference of the benchmarks between versions was:
+
+| Version | .NET version | Total run time |
+|---|---|---|
+| v1.2.3 | .NET 6 | 02:43:15 |
+| v2.0.0 | .NET 10 | 00:58:05 |
+
+This is a pretty good indicator of the overall performance boost.
 
 **Images**
 
